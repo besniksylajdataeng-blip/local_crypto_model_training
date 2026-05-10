@@ -1,0 +1,16 @@
+{
+  "asset": "SNX",
+  "pair": "SNXUSD",
+  "kraken_pair": "SNXUSD",
+  "model_variant": "q50_lowreg",
+  "model_path": "models/snx_q50_lowreg.json",
+  "threshold_pct": 1.347,
+  "timeframe": "4h",
+  "features_version": "v1_75features",
+  "walk_forward_score": "6/6 ROBUST",
+  "walk_forward_avg_pf": 1.452,
+  "deployed_date": "2026-05-10",
+  "supabase_table_predictions": "snx_predictions",
+  "supabase_table_candles": "snx_candles_1hr",
+  "round_trip_fee_pct": 0.04
+}

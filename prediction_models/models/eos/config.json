@@ -1,0 +1,16 @@
+{
+  "asset": "EOS",
+  "pair": "EOSUSD",
+  "kraken_pair": "EOSUSD",
+  "model_variant": "q50_lowreg",
+  "model_path": "models/eos_q50_lowreg.json",
+  "threshold_pct": 0.7201349139213562,
+  "timeframe": "4h",
+  "features_version": "v1_75features",
+  "walk_forward_score": "5/5 ROBUST",
+  "walk_forward_avg_pf": 1.336,
+  "deployed_date": "2026-05-10",
+  "supabase_table_predictions": "eos_predictions",
+  "supabase_table_candles": "eos_candles_1hr",
+  "round_trip_fee_pct": 0.04
+}

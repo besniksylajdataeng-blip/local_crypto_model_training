@@ -1,0 +1,16 @@
+{
+  "asset": "FLOW",
+  "pair": "FLOWUSD",
+  "kraken_pair": "FLOWUSD",
+  "model_variant": "q50_lowreg",
+  "model_path": "models/flow_q50_lowreg.json",
+  "threshold_pct": 0.8497855782508851,
+  "timeframe": "4h",
+  "features_version": "v1_75features",
+  "walk_forward_score": "5/6 ROBUST",
+  "walk_forward_avg_pf": 1.374,
+  "deployed_date": "2026-05-10",
+  "supabase_table_predictions": "flow_predictions",
+  "supabase_table_candles": "flow_candles_1hr",
+  "round_trip_fee_pct": 0.04
+}

@@ -1,0 +1,16 @@
+{
+  "asset": "CHZ",
+  "pair": "CHZUSD",
+  "kraken_pair": "CHZUSD",
+  "model_variant": "q50_lowreg",
+  "model_path": "models/chz_q50_lowreg.json",
+  "threshold_pct": 0.576,
+  "timeframe": "4h",
+  "features_version": "v1_75features",
+  "walk_forward_score": "6/6 ROBUST",
+  "walk_forward_avg_pf": 1.291,
+  "deployed_date": "2026-05-10",
+  "supabase_table_predictions": "chz_predictions",
+  "supabase_table_candles": "chz_candles_1hr",
+  "round_trip_fee_pct": 0.04
+}

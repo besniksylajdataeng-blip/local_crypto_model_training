@@ -1,0 +1,16 @@
+{
+  "asset": "KNC",
+  "pair": "KNCUSD",
+  "kraken_pair": "KNCUSD",
+  "model_variant": "q50_lowreg",
+  "model_path": "models/knc_q50_lowreg.json",
+  "threshold_pct": 1.08145467042923,
+  "timeframe": "4h",
+  "features_version": "v1_75features",
+  "walk_forward_score": "6/6 ROBUST",
+  "walk_forward_avg_pf": 2.402,
+  "deployed_date": "2026-05-10",
+  "supabase_table_predictions": "knc_predictions",
+  "supabase_table_candles": "knc_candles_1hr",
+  "round_trip_fee_pct": 0.04
+}

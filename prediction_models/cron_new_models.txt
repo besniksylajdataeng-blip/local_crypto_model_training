@@ -1,0 +1,39 @@
+# Cron snippets — FIL, SNX, CHZ, ZEC, EOS, FLOW, KNC (UTC)
+# Repo root on VPS: /var/www/crypto-innovate-labs
+# Python: /var/www/crypto-innovate-labs/venv/bin/python
+# Logs: /var/log/cil/
+
+# --- FIL ---
+0 0,4,8,12,16,20 * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/predict_fil.py >> /var/log/cil/predict_fil.log 2>&1
+15 * * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/backfill_fil_candles.py >> /var/log/cil/backfill_fil.log 2>&1
+45 * * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/enrich_fil_actuals.py >> /var/log/cil/enrich_fil.log 2>&1
+
+# --- SNX ---
+0 0,4,8,12,16,20 * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/predict_snx.py >> /var/log/cil/predict_snx.log 2>&1
+15 * * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/backfill_snx_candles.py >> /var/log/cil/backfill_snx.log 2>&1
+45 * * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/enrich_snx_actuals.py >> /var/log/cil/enrich_snx.log 2>&1
+
+# --- CHZ ---
+0 0,4,8,12,16,20 * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/predict_chz.py >> /var/log/cil/predict_chz.log 2>&1
+15 * * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/backfill_chz_candles.py >> /var/log/cil/backfill_chz.log 2>&1
+45 * * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/enrich_chz_actuals.py >> /var/log/cil/enrich_chz.log 2>&1
+
+# --- ZEC ---
+0 0,4,8,12,16,20 * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/predict_zec.py >> /var/log/cil/predict_zec.log 2>&1
+15 * * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/backfill_zec_candles.py >> /var/log/cil/backfill_zec.log 2>&1
+45 * * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/enrich_zec_actuals.py >> /var/log/cil/enrich_zec.log 2>&1
+
+# --- EOS ---
+0 0,4,8,12,16,20 * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/predict_eos.py >> /var/log/cil/predict_eos.log 2>&1
+15 * * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/backfill_eos_candles.py >> /var/log/cil/backfill_eos.log 2>&1
+45 * * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/enrich_eos_actuals.py >> /var/log/cil/enrich_eos.log 2>&1
+
+# --- FLOW ---
+0 0,4,8,12,16,20 * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/predict_flow.py >> /var/log/cil/predict_flow.log 2>&1
+15 * * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/backfill_flow_candles.py >> /var/log/cil/backfill_flow.log 2>&1
+45 * * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/enrich_flow_actuals.py >> /var/log/cil/enrich_flow.log 2>&1
+
+# --- KNC ---
+0 0,4,8,12,16,20 * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/predict_knc.py >> /var/log/cil/predict_knc.log 2>&1
+15 * * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/backfill_knc_candles.py >> /var/log/cil/backfill_knc.log 2>&1
+45 * * * * cd /var/www/crypto-innovate-labs && /var/www/crypto-innovate-labs/venv/bin/python prediction_models/enrich_knc_actuals.py >> /var/log/cil/enrich_knc.log 2>&1

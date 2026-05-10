@@ -1,0 +1,16 @@
+{
+  "asset": "ZEC",
+  "pair": "ZECUSD",
+  "kraken_pair": "ZECUSD",
+  "model_variant": "q50_lowreg",
+  "model_path": "models/zec_q50_lowreg.json",
+  "threshold_pct": 1.133,
+  "timeframe": "4h",
+  "features_version": "v1_75features",
+  "walk_forward_score": "5/6 ROBUST",
+  "walk_forward_avg_pf": 1.384,
+  "deployed_date": "2026-05-10",
+  "supabase_table_predictions": "zec_predictions",
+  "supabase_table_candles": "zec_candles_1hr",
+  "round_trip_fee_pct": 0.04
+}
