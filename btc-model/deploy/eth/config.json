@@ -1,0 +1,32 @@
+{
+  "asset": "ETH",
+  "kraken_pair": "XETHZUSD",
+  "bar_hours": 4,
+  "threshold_pct": 0.681751641641215,
+  "fee_round_trip_pct": 0.04,
+  "n_candles": 250,
+  "evaluation_reference": {
+    "source": "results/xgb_experiments_eth_4h.json",
+    "note": "Rows eth_q50_baseline and eth_two_stage_vol_regime; threshold/fee match those runs. Optuna-tuned hyperparameters are embedded inside each exported XGBoost .json model."
+  },
+  "models": {
+    "eth_q50_baseline": {
+      "model_file": "models/eth_q50_baseline.json",
+      "model_run_id": "eth_q50_baseline",
+      "type": "single",
+      "objective": "reg:quantileerror",
+      "quantile_alpha": 0.5
+    },
+    "eth_two_stage_vol_regime": {
+      "model_run_id": "eth_two_stage",
+      "type": "two_stage_vol_regime",
+      "description": "Two XGBoost regressors (quantile 0.5); routing by vol_24h vs training median split.",
+      "regime_high_model_file": "models/eth_two_stage_4h_regime_high.json",
+      "regime_low_model_file": "models/eth_two_stage_4h_regime_low.json",
+      "meta_file": "meta/eth_two_stage_meta_4h.json",
+      "vol_split_threshold": 1.2487192132598723,
+      "vol_split_feature": "vol_24h",
+      "routing_rule": "If vol_24h > vol_split_threshold use regime_high_model; else regime_low_model."
+    }
+  }
+}

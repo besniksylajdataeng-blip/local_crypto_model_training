@@ -26,6 +26,8 @@ try:
 except ImportError:
     load_dotenv = None  # type: ignore
 
+from config import INTERVAL_DEFAULT, normalize_interval
+
 
 def main() -> None:
     if load_dotenv:
@@ -52,6 +54,12 @@ def main() -> None:
         type=str,
         default="crypto_trading.gold.btc_close_1hr",
     )
+    parser.add_argument(
+        "--interval",
+        type=str,
+        default=INTERVAL_DEFAULT,
+        help="Must match training data (1h or 4h); used for input_example shape only",
+    )
     args = parser.parse_args()
 
     model_path = Path(args.model)
@@ -64,10 +72,12 @@ def main() -> None:
 
     from data_loader import load_train_val_test
 
+    _iv = normalize_interval(args.interval)
+
     mlflow.set_tracking_uri("databricks")
     mlflow.set_registry_uri("databricks-uc")
 
-    X_train, _, _, _, _, _, _ = load_train_val_test()
+    X_train, _, _, _, _, _, _ = load_train_val_test(interval=_iv)
     example = X_train.iloc[:1]
 
     booster = XGBRegressor()

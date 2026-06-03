@@ -1,8 +1,11 @@
 """
-Unified evaluation for hourly return predictions (direction, PnL, compression).
+Unified evaluation for next-bar return predictions (direction, PnL, compression).
+Horizon is informational (e.g. 1h vs 4h bar); threshold scales with typical move size.
 """
 from __future__ import annotations
 
+import argparse
+import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -11,6 +14,10 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 
+_SRC = Path(__file__).resolve().parent
+if str(_SRC) not in sys.path:
+    sys.path.insert(0, str(_SRC))
+
 
 def evaluate_model(
     name: str,
@@ -18,11 +25,13 @@ def evaluate_model(
     actuals: np.ndarray,
     threshold: float = 0.05,
     fee: float = 0.04,
+    horizon: str = "4h",
 ) -> Dict[str, Any]:
     """
-    predictions, actuals: % return next hour (same units as target).
+    predictions, actuals: % return for the *next* bar (same units as training target).
 
     Returns dict with:
+      horizon, threshold, fee,
       dir_acc_all, dir_acc_trades, pred_std, compression_ratio, n_trades,
       trade_pct, win_rate, avg_return, total_pnl, profit_factor
     """
@@ -44,7 +53,6 @@ def evaluate_model(
         at = act[trade_mask]
         dir_tr = np.sign(pt) == np.sign(at)
         dir_acc_trades = float(dir_tr.mean())
-        # PnL: long if pred>0 short if pred<0; subtract round-trip fee on each trade
         side = np.sign(pt)
         raw_pnl = side * at
         net = raw_pnl - fee
@@ -68,6 +76,9 @@ def evaluate_model(
 
     return {
         "name": name,
+        "horizon": horizon,
+        "threshold": float(threshold),
+        "fee": float(fee),
         "dir_acc_all": dir_acc_all,
         "dir_acc_trades": dir_acc_trades,
         "pred_std": pred_std,
@@ -92,6 +103,9 @@ def compare_models(
     rows = []
     keys = [
         "name",
+        "horizon",
+        "threshold",
+        "fee",
         "dir_acc_all",
         "dir_acc_trades",
         "pred_std",
@@ -108,7 +122,10 @@ def compare_models(
         rows.append({k: r.get(k, np.nan) for k in keys})
     df = pd.DataFrame(rows)
     if verbose:
+        hz = df["horizon"].dropna().unique()
+        hz_note = f"horizon={hz[0]}" if len(hz) == 1 else f"horizons={list(hz)}"
         print("\n" + "=" * 100)
+        print(f"Evaluation ({hz_note}, threshold & fee per row)")
         print(df.to_string(index=False, float_format=lambda x: f"{x:.6g}" if isinstance(x, float) else str(x)))
         print("=" * 100 + "\n")
     out = csv_path or Path(__file__).resolve().parents[1] / "results" / "comparison.csv"
@@ -141,3 +158,27 @@ def plot_distributions(
     fig.savefig(out, dpi=150)
     plt.close(fig)
     print(f"Saved {out}")
+
+
+def _cli_main() -> None:
+    from config import FEE_ROUND_TRIP_PCT, default_threshold_for, normalize_interval
+
+    p = argparse.ArgumentParser(description="Run evaluate_model on arrays or sanity-check CLI.")
+    p.add_argument("--threshold", type=float, default=None, help="|pred| cutoff for a trade (default: by --interval)")
+    p.add_argument("--fee", type=float, default=FEE_ROUND_TRIP_PCT, help="Round-trip fee in %% points")
+    p.add_argument("--interval", type=str, default="4h", help="1h or 4h (sets default threshold if --threshold omitted)")
+    p.add_argument("--n", type=int, default=5000, help="Synthetic sample count for smoke check")
+    args = p.parse_args()
+    iv = normalize_interval(args.interval)
+    thr = float(args.threshold) if args.threshold is not None else default_threshold_for(iv)
+    rng = np.random.default_rng(0)
+    pred = rng.normal(0, 0.15, size=args.n)
+    act = pred + rng.normal(0, 0.35, size=args.n)
+    r = evaluate_model("cli_synthetic", pred, act, threshold=thr, fee=float(args.fee), horizon=iv)
+    print(f"horizon={r['horizon']} threshold={r['threshold']}% fee={r['fee']}%")
+    for k in ("dir_acc_all", "n_trades", "trade_pct", "profit_factor", "n_samples"):
+        print(f"  {k}: {r[k]}")
+
+
+if __name__ == "__main__":
+    _cli_main()

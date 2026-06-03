@@ -1,0 +1,18 @@
+# Isolated stack for macro-features only. Do not merge with btc-model requirements.
+#
+# Notebooks: the full `jupyter` metapackage can fail on Windows without Long Path support
+# (very deep paths under .venv/share/jupyter/labextensions). Install notebook support separately if needed:
+#   pip install notebook ipykernel
+# Or enable long paths: https://pip.pypa.io/warnings/enable-long-paths
+requests>=2.28.0
+yfinance>=0.2.40
+pandas>=2.0.0
+python-dotenv>=1.0.0
+numpy>=1.24.0
+matplotlib>=3.7.0
+seaborn>=0.13.0
+nbconvert>=7.0.0
+ipykernel>=6.0.0
+xgboost>=2.0.0
+optuna>=3.0.0
+scikit-learn>=1.3.0

@@ -9,8 +9,9 @@ import json
 import math
 import pickle
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import List, Tuple
+from typing import Any, Dict, List, Tuple
 
 import numpy as np
 import optuna
@@ -23,14 +24,28 @@ _SRC = Path(__file__).resolve().parent
 if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
+from config import FEE_ROUND_TRIP_PCT, INTERVAL_DEFAULT, default_threshold_for, normalize_interval
 from data_loader import load_train_val_test
 from evaluate import compare_models, evaluate_model
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MODELS_DIR = PROJECT_ROOT / "models"
 RESULTS_DIR = PROJECT_ROOT / "results"
+PROGRESS_LOG = RESULTS_DIR / "training_progress.log"
 
 optuna.logging.set_verbosity(optuna.logging.WARNING)
+
+
+def _ts() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _log_progress(line: str) -> None:
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    msg = f"{_ts()} {line}"
+    print(msg, flush=True)
+    with open(PROGRESS_LOG, "a", encoding="utf-8") as f:
+        f.write(msg + "\n")
 
 
 def _build_sequences(X: np.ndarray, y: np.ndarray, window: int) -> Tuple[np.ndarray, np.ndarray]:
@@ -195,11 +210,19 @@ def main() -> None:
     parser.add_argument("--trials", type=int, default=50)
     parser.add_argument("--quick", action="store_true")
     parser.add_argument("--csv", type=str, default=None)
+    parser.add_argument("--interval", type=str, default=INTERVAL_DEFAULT)
+    parser.add_argument("--threshold", type=float, default=None)
     args = parser.parse_args()
     n_trials = 5 if args.quick else args.trials
 
+    iv = normalize_interval(args.interval)
+    thr = float(args.threshold) if args.threshold is not None else default_threshold_for(iv)
+    fee = FEE_ROUND_TRIP_PCT
+
     csv_path = Path(args.csv) if args.csv else None
-    X_train_df, y_train, X_val_df, y_val, X_test_df, y_test, feature_cols = load_train_val_test(csv_path)
+    X_train_df, y_train, X_val_df, y_val, X_test_df, y_test, feature_cols = load_train_val_test(
+        csv_path, interval=iv
+    )
 
     scaler = StandardScaler()
     X_train = scaler.fit_transform(X_train_df.values)
@@ -208,6 +231,7 @@ def main() -> None:
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Transformer device={device} | trials={n_trials}")
+    _log_progress(f"=== train_transformer start interval={iv} trials={n_trials} device={device} ===")
 
     study = optuna.create_study(direction="minimize")
 
@@ -246,27 +270,52 @@ def main() -> None:
         train_one_epoch(model, tr_ld, opt, sched, device, dw)
 
     pred = predict_loader(model, te_ld, device)
-    ev = evaluate_model("transformer_seq", pred, y_test[w - 1 :])
+    ev_name = "transformer_4h" if iv == "4h" else "transformer_seq"
+    ev = evaluate_model(ev_name, pred, y_test[w - 1 :], threshold=thr, fee=fee, horizon=iv)
 
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
-    torch.save(model.state_dict(), MODELS_DIR / "transformer.pt")
-    with open(MODELS_DIR / "transformer_meta.pkl", "wb") as f:
-        pickle.dump(
-            {
-                "scaler": scaler,
-                "feature_cols": feature_cols,
-                "window": w,
-                "d_model": d_model,
-                "num_layers": nl,
-                "dropout": dr,
-            },
-            f,
-        )
-
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    with open(RESULTS_DIR / "transformer_study.json", "w") as f:
-        json.dump({"best": study.best_params, "value": study.best_value}, f, indent=2)
-    compare_models([ev], RESULTS_DIR / "transformer_eval.csv")
+
+    meta: Dict[str, Any] = {
+        "scaler": scaler,
+        "feature_cols": feature_cols,
+        "window": w,
+        "d_model": d_model,
+        "num_layers": nl,
+        "dropout": dr,
+        "interval": iv,
+    }
+
+    if iv == "4h":
+        w_path = MODELS_DIR / "transformer_4h_best.pt"
+        m_path = MODELS_DIR / "transformer_meta_4h.pkl"
+        torch.save(model.state_dict(), w_path)
+        with open(m_path, "wb") as f:
+            pickle.dump(meta, f)
+        payload: Dict[str, Any] = {
+            "interval": iv,
+            "model": "transformer_4h",
+            "threshold_pct": thr,
+            "fee_pct": fee,
+            "optuna_best_params": study.best_params,
+            "optuna_best_value": study.best_value,
+            "evaluation": ev,
+            "paths": {"weights": str(w_path.relative_to(PROJECT_ROOT)), "meta": str(m_path.relative_to(PROJECT_ROOT))},
+        }
+        with open(RESULTS_DIR / "transformer_4h_results.json", "w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=2, default=str)
+        _log_progress(
+            f"=== train_transformer 4h finished PF={ev.get('profit_factor')} name={ev_name} saved {w_path.name} ==="
+        )
+    else:
+        torch.save(model.state_dict(), MODELS_DIR / "transformer.pt")
+        with open(MODELS_DIR / "transformer_meta.pkl", "wb") as f:
+            pickle.dump(meta, f)
+        with open(RESULTS_DIR / "transformer_study.json", "w", encoding="utf-8") as f:
+            json.dump({"best": study.best_params, "value": study.best_value}, f, indent=2)
+        compare_models([ev], RESULTS_DIR / "transformer_eval.csv")
+        _log_progress(f"=== train_transformer 1h finished PF={ev.get('profit_factor')} ===")
+
     print(ev)
 
 

@@ -21,6 +21,7 @@ _SRC = Path(__file__).resolve().parent
 if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
+from config import FEE_ROUND_TRIP_PCT, INTERVAL_DEFAULT, default_threshold_for, normalize_interval
 from data_loader import load_train_val_test
 from evaluate import compare_models, evaluate_model
 from train_lstm import LSTMRegressor, _build_sequences as lstm_seq
@@ -133,10 +134,18 @@ def _align(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--csv", type=str, default=None)
+    parser.add_argument("--interval", type=str, default=INTERVAL_DEFAULT)
+    parser.add_argument("--threshold", type=float, default=None)
     args = parser.parse_args()
     csv_path = Path(args.csv) if args.csv else None
 
-    X_train_df, y_train, X_val_df, y_val, X_test_df, y_test, _ = load_train_val_test(csv_path)
+    iv = normalize_interval(args.interval)
+    thr = float(args.threshold) if args.threshold is not None else default_threshold_for(iv)
+    fee = FEE_ROUND_TRIP_PCT
+
+    X_train_df, y_train, X_val_df, y_val, X_test_df, y_test, _ = load_train_val_test(
+        csv_path, interval=iv
+    )
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     preds_val: Dict[str, np.ndarray] = {}
@@ -178,7 +187,9 @@ def main() -> None:
     names = names_v
 
     results = []
-    results.append(evaluate_model("ensemble_simple_avg", P_test.mean(axis=1), y_test_a))
+    results.append(
+        evaluate_model("ensemble_simple_avg", P_test.mean(axis=1), y_test_a, threshold=thr, fee=fee, horizon=iv)
+    )
 
     def mse_w(wv: np.ndarray) -> float:
         return float(np.mean((P_val @ wv - y_val_a) ** 2))
@@ -194,11 +205,19 @@ def main() -> None:
     except Exception:
         w_opt = np.ones(len(names)) / len(names)
 
-    results.append(evaluate_model("ensemble_weighted_val_mse", P_test @ w_opt, y_test_a))
+    results.append(
+        evaluate_model(
+            "ensemble_weighted_val_mse", P_test @ w_opt, y_test_a, threshold=thr, fee=fee, horizon=iv
+        )
+    )
 
     ridge = Ridge(alpha=1.0, fit_intercept=True)
     ridge.fit(P_val, y_val_a)
-    results.append(evaluate_model("ensemble_ridge_stack", ridge.predict(P_test), y_test_a))
+    results.append(
+        evaluate_model(
+            "ensemble_ridge_stack", ridge.predict(P_test), y_test_a, threshold=thr, fee=fee, horizon=iv
+        )
+    )
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     with open(RESULTS_DIR / "ensemble_weights.json", "w") as f:

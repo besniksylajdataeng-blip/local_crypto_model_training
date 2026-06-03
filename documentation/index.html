@@ -1,0 +1,2412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="description" content="Crypto Innovate Labs — internal documentation library. 4 deployed models, 4 ready (FIL/SNX/CHZ/ZEC), 1 trading bot, full coin screening table, 22-trade live analysis." />
+<title>CIL · Documentation Library</title>
+<style>
+  /*------ Reset / typography ------*/
+  *,*::before,*::after { box-sizing: border-box; }
+  html,body { margin:0; padding:0; height:100%; }
+  body {
+    font: 14px/1.55 ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #e6edf3;
+    background: #0d1117;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,h2,h3,h4 { margin:0 0 .5em; font-weight: 600; line-height:1.25; }
+  h1 { font-size: 1.45rem; }
+  h2 { font-size: 1.2rem; color:#7ddfff; border-bottom: 1px solid #21262d; padding-bottom: .35em; margin: 1.5em 0 .8em; }
+  h3 { font-size: 1.05rem; color:#c9d1d9; margin: 1.4em 0 .5em; }
+  h4 { font-size: .95rem; color:#9aa5b4; margin: 1.2em 0 .4em; }
+  p,ul,ol,table { margin:0 0 1em; }
+  ul,ol { padding-left: 1.5em; }
+  a { color: #58a6ff; text-decoration: none; }
+  a:hover { text-decoration: underline; color: #79c0ff; }
+  code, kbd, samp, pre { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+  code { background:#161b22; padding: 1px 6px; border-radius: 4px; font-size: 12.5px; color:#79c0ff; }
+  pre { background:#0b0f15; padding: 12px 16px; border-radius:8px; overflow-x:auto; border: 1px solid #21262d; font-size:12.5px; line-height: 1.45; }
+  pre code { background: transparent; padding: 0; color: inherit; }
+  hr { border:none; border-top: 1px solid #21262d; margin: 1.5em 0; }
+  small { color:#8b949e; }
+
+  /*------ Layout ------*/
+  body { display:grid; grid-template-rows:auto 1fr; height:100vh; overflow:hidden; }
+  header.topbar {
+    display:grid;
+    grid-template-columns: auto 1fr auto;
+    align-items:center;
+    gap: 14px;
+    padding: 10px 18px;
+    background: #010409;
+    border-bottom: 1px solid #21262d;
+    z-index: 10;
+    position: sticky; top: 0;
+  }
+  header .brand { display:flex; align-items:center; gap:10px; min-width: 0; }
+  header .brand .logo {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: linear-gradient(135deg, #1f6feb 0%, #6e40c9 100%);
+    display:flex; align-items:center; justify-content:center;
+    font-weight: 800; color:#fff; font-size: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.15);
+  }
+  header h1 { font-size: 1rem; margin:0; color:#e6edf3; white-space: nowrap; }
+  header h1 small { color:#8b949e; font-weight:400; margin-left: 8px; font-size: .82em;}
+  header .search {
+    display:flex; gap: 8px; max-width: 600px; min-width: 0;
+  }
+  header .search input {
+    flex:1; min-width: 0;
+    background: #161b22; border: 1px solid #30363d; color: #e6edf3;
+    border-radius: 8px; padding: 8px 12px; font: inherit;
+    transition: border-color .15s;
+  }
+  header .search input:focus { outline: none; border-color: #58a6ff; box-shadow: 0 0 0 2px rgba(88,166,255,.18); }
+  header .search .hits { font-size: 12px; color: #8b949e; padding: 8px 4px; align-self:center; min-width: 0; white-space: nowrap; }
+  .menu-toggle {
+    display:none;
+    background: #161b22; border: 1px solid #30363d; color:#e6edf3;
+    width: 36px; height: 36px; border-radius: 8px; cursor:pointer; font-size: 18px;
+  }
+
+  .body {
+    display:grid; grid-template-columns: 240px 1fr;
+    overflow: hidden; height: 100%;
+  }
+  aside.sidebar {
+    background: #010409;
+    border-right: 1px solid #21262d;
+    overflow-y: auto;
+    padding: 14px 0;
+  }
+  nav.sections { display:flex; flex-direction: column; gap: 2px; padding: 0 8px; }
+  nav.sections .navgroup-title {
+    font-size: 11px; font-weight: 700;
+    color: #6e7681; text-transform: uppercase; letter-spacing: .8px;
+    padding: 14px 12px 6px;
+  }
+  nav.sections a {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 12px; border-radius: 6px;
+    color: #c9d1d9; cursor: pointer; user-select: none;
+    transition: background .12s;
+  }
+  nav.sections a:hover { background:#161b22; text-decoration: none; }
+  nav.sections a.active { background:#1f6feb; color:#fff; }
+  nav.sections a.active:hover { background:#3b82f6; }
+  nav.sections a .badge {
+    font-size: 10px; padding: 2px 7px; border-radius: 999px;
+    background: #21262d; color:#9aa5b4; font-weight: 600;
+  }
+  nav.sections a.active .badge { background: rgba(255,255,255,.2); color:#fff; }
+
+  main.content {
+    overflow-y: auto; padding: 24px 32px 80px;
+    scroll-behavior: smooth;
+  }
+  section.panel { display:none; max-width: 1100px; margin: 0 auto; }
+  section.panel.active { display:block; animation: fadeIn .2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity:1; transform: none; } }
+
+  /*------ Tables ------*/
+  table { width: 100%; border-collapse: collapse; font-size: 13px; background: #0d1117; border: 1px solid #21262d; border-radius: 8px; overflow: hidden; }
+  thead th {
+    background: #161b22; text-align:left; font-weight: 600; color:#9aa5b4;
+    padding: 10px 12px; border-bottom: 1px solid #21262d; user-select: none; cursor: pointer; white-space: nowrap;
+    position: sticky; top: 0; z-index: 1;
+  }
+  thead th .sort-arrow { display:inline-block; margin-left: 4px; color:#58a6ff; opacity: 0; transition: opacity .15s; }
+  thead th.sort-asc .sort-arrow,
+  thead th.sort-desc .sort-arrow { opacity: 1; }
+  thead th.sort-desc .sort-arrow::before { content: "▾"; }
+  thead th.sort-asc .sort-arrow::before { content: "▴"; }
+  tbody td { padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #161b22; }
+  tbody tr.clickable { cursor: pointer; }
+  td.numeric, th.numeric { text-align: right; font-variant-numeric: tabular-nums; }
+  td.center, th.center { text-align: center; }
+
+  /*------ Badges ------*/
+  .badge-status {
+    display:inline-block; padding: 3px 9px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: .35px; text-transform: uppercase;
+    border: 1px solid transparent; line-height: 1.4; white-space: nowrap;
+  }
+  .badge-status.DEPLOYED { background: rgba(46,160,67,.18); color:#3fb950; border-color: rgba(46,160,67,.4); }
+  .badge-status.READY    { background: rgba(56,139,253,.18); color:#58a6ff; border-color: rgba(56,139,253,.4); }
+  .badge-status.CANDIDATE{ background: rgba(210,153,34,.18); color:#e3b341; border-color: rgba(210,153,34,.4); }
+  .badge-status.SHELVED  { background: rgba(248,81,73,.16); color:#f85149; border-color: rgba(248,81,73,.4); }
+  .badge-status.FAILED   { background: rgba(110,118,129,.20); color:#9aa5b4; border-color: rgba(110,118,129,.4); }
+  .badge-status.LEGACY   { background: rgba(138,90,232,.18); color:#a371f7; border-color: rgba(138,90,232,.4); }
+  .badge-pill {
+    display:inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; background:#21262d; color:#9aa5b4; border: 1px solid #30363d;
+    white-space: nowrap;
+  }
+  .badge-pill.live  { background: rgba(46,160,67,.18); color: #3fb950; border-color: rgba(46,160,67,.4); }
+  .badge-pill.warn  { background: rgba(210,153,34,.18); color: #e3b341; border-color: rgba(210,153,34,.4); }
+  .badge-pill.long  { background: rgba(46,160,67,.15); color: #3fb950; }
+  .badge-pill.short { background: rgba(248,81,73,.16); color: #f85149; }
+
+  /*------ Cards / stat tiles ------*/
+  .grid { display:grid; gap: 14px; }
+  .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 800px) {
+    .grid.cols-3, .grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 500px) {
+    .grid.cols-2, .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: #161b22; border: 1px solid #21262d; border-radius: 10px;
+    padding: 16px 18px; transition: border-color .15s;
+  }
+  .card:hover { border-color: #30363d; }
+  .card .card-label { font-size: 11px; color:#8b949e; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 6px; }
+  .card .card-value { font-size: 1.6rem; font-weight: 700; color:#e6edf3; line-height: 1.2; }
+  .card .card-sub { font-size: 12px; color:#8b949e; margin-top: 4px; }
+  .card.accent { border-color: rgba(56,139,253,.3); background: linear-gradient(135deg, #161b22, #131a23); }
+  .card .card-value.green { color:#3fb950; }
+  .card .card-value.blue { color:#58a6ff; }
+  .card .card-value.amber { color:#e3b341; }
+  .card .card-value.red { color:#f85149; }
+
+  /*------ Search hide ------*/
+  tr.search-hidden, li.search-hidden, .doc-card.search-hidden, .timeline-step.search-hidden, .strategy-row.search-hidden { display:none !important; }
+
+  /*------ Timeline ------*/
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(180deg, #1f6feb, #161b22);
+  }
+  .timeline-step {
+    position: relative; padding: 8px 0 14px;
+  }
+  .timeline-step::before {
+    content: ""; position: absolute; left: -22px; top: 14px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #161b22; border: 2px solid #1f6feb;
+  }
+  .timeline-step.current::before { background: #1f6feb; box-shadow: 0 0 0 3px rgba(31,111,235,.25); }
+  .timeline-step .ts-num { color:#6e7681; font-weight: 700; font-size: 12px; margin-right: 10px; }
+  .timeline-step .ts-text { color: #c9d1d9; }
+  .timeline-step.current .ts-text { color: #fff; font-weight: 600; }
+
+  /*------ Modal (coin detail) ------*/
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(1,4,9,.78);
+    display:none; align-items: center; justify-content: center;
+    z-index: 100; padding: 20px;
+    backdrop-filter: blur(2px);
+  }
+  .modal-backdrop.show { display:flex; animation: fadeIn .15s ease; }
+  .modal {
+    background: #0d1117; border: 1px solid #30363d; border-radius: 12px;
+    width: 100%; max-width: 720px; max-height: 90vh;
+    overflow-y: auto; padding: 24px 26px;
+    box-shadow: 0 16px 48px rgba(0,0,0,.6);
+  }
+  .modal-head { display:flex; align-items: center; justify-content:space-between; gap: 12px; margin-bottom: 8px; }
+  .modal-head h2 { margin:0; border:none; padding: 0; font-size: 1.5rem; }
+  .modal-close { background:none; border:none; color:#9aa5b4; font-size: 22px; cursor: pointer; line-height:1; }
+  .modal-close:hover { color: #f85149; }
+  .modal table { margin-bottom: 1em; }
+
+  /*------ Misc ------*/
+  details { background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 0; margin-bottom: 12px; }
+  details summary { padding: 10px 14px; cursor: pointer; color:#c9d1d9; font-weight: 600; user-select: none; }
+  details[open] summary { border-bottom: 1px solid #21262d; color: #58a6ff; }
+  details > *:not(summary) { padding: 8px 14px 14px; }
+  details > p:first-of-type, details > ul:first-of-type, details > table:first-of-type { padding-top: 14px; }
+
+  .doc-card {
+    background: #161b22; border: 1px solid #21262d; border-radius: 10px;
+    padding: 16px 18px; cursor: pointer; transition: all .15s;
+  }
+  .doc-card:hover { border-color: #58a6ff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+  .doc-card .doc-title { font-weight: 600; color:#7ddfff; margin-bottom: 6px; font-size: 14px; }
+  .doc-card .doc-desc { font-size: 12.5px; color:#9aa5b4; line-height: 1.5; }
+  .doc-card .doc-meta { display:flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+
+  .filter-bar { display:flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items:center; }
+  .filter-bar .filter-pill {
+    background: #161b22; border: 1px solid #30363d; color:#c9d1d9;
+    padding: 5px 12px; border-radius: 999px; cursor: pointer; font-size: 12px;
+    transition: all .12s; user-select: none;
+  }
+  .filter-bar .filter-pill:hover { border-color: #58a6ff; color: #58a6ff; }
+  .filter-bar .filter-pill.active { background: #1f6feb; color:#fff; border-color: #1f6feb; }
+
+  .meta-list { list-style:none; padding-left: 0; }
+  .meta-list li {
+    display: grid; grid-template-columns: 160px 1fr; gap: 12px;
+    padding: 6px 0; border-bottom: 1px dashed #21262d;
+  }
+  .meta-list li:last-child { border-bottom: none; }
+  .meta-list li .label { color: #8b949e; font-size: 12.5px; }
+  .meta-list li .val { color: #e6edf3; font-size: 13.5px; }
+
+  .footer-note { color:#6e7681; font-size: 12px; margin-top: 36px; text-align:center; padding-top: 20px; border-top: 1px solid #21262d; }
+
+  /* TTP bars */
+  .ttpbar { display:flex; align-items:center; gap: 10px; margin: 4px 0; }
+  .ttpbar .ttplabel { width: 130px; font-size: 12px; color:#9aa5b4; }
+  .ttpbar .ttptrack { flex:1; background: #161b22; border-radius: 4px; height: 18px; overflow:hidden; border: 1px solid #21262d; }
+  .ttpbar .ttpfill { background: linear-gradient(90deg, #1f6feb, #58a6ff); height: 100%; transition: width .3s; }
+  .ttpbar .ttpcount { width: 70px; text-align: right; font-size: 12px; color:#c9d1d9; font-variant-numeric: tabular-nums; }
+
+  /* Status pills inline */
+  .pill {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 600;
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .body { grid-template-columns: 1fr; }
+    aside.sidebar {
+      position: fixed; top: 56px; left: 0; bottom: 0; width: 240px;
+      transform: translateX(-100%); transition: transform .2s;
+      z-index: 50;
+    }
+    aside.sidebar.open { transform: translateX(0); box-shadow: 4px 0 20px rgba(0,0,0,.6); }
+    .menu-toggle { display: inline-flex; align-items:center; justify-content:center; }
+    main.content { padding: 16px 16px 80px; }
+    header.topbar { padding: 8px 12px; }
+    header .brand h1 { display: none; }
+    header .search input { padding: 8px 10px; font-size: 14px; }
+    .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr 1fr; }
+    table { font-size: 12px; }
+    thead th, tbody td { padding: 6px 8px; }
+    .meta-list li { grid-template-columns: 1fr; gap: 2px; padding: 4px 0; }
+    .meta-list li .label { font-size: 11px; }
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #0d1117; }
+  ::-webkit-scrollbar-thumb { background: #21262d; border-radius: 6px; border: 2px solid #0d1117; }
+  ::-webkit-scrollbar-thumb:hover { background: #30363d; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">≡</button>
+    <div class="logo">CIL</div>
+    <h1>Crypto Innovate Labs <small>· documentation library</small></h1>
+  </div>
+  <div></div>
+  <div class="search">
+    <input id="searchInput" type="search" placeholder="Search coins, trades, models, docs… (Ctrl+K)" autocomplete="off" spellcheck="false" />
+    <span id="searchHits" class="hits"></span>
+  </div>
+</header>
+
+<div class="body">
+  <aside class="sidebar" id="sidebar">
+    <nav class="sections" id="navSections">
+      <a data-section="overview" class="active"><span>Overview</span><span class="badge">live</span></a>
+
+      <div class="navgroup-title">Models &amp; Coins</div>
+      <a data-section="models"><span>Models</span><span class="badge" id="navModelsCount"></span></a>
+      <a data-section="coins"><span>Coins</span><span class="badge" id="navCoinsCount"></span></a>
+
+      <div class="navgroup-title">Strategy &amp; Trading</div>
+      <a data-section="strategy"><span>Strategy</span></a>
+      <a data-section="trades"><span>Live Trades</span><span class="badge">22</span></a>
+
+      <div class="navgroup-title">Bot &amp; Infrastructure</div>
+      <a data-section="bot"><span>Bot Status</span></a>
+      <a data-section="infra"><span>Infrastructure</span></a>
+
+      <div class="navgroup-title">More</div>
+      <a data-section="timeline"><span>Timeline</span><span class="badge">58</span></a>
+      <a data-section="docs"><span>Documents</span></a>
+    </nav>
+  </aside>
+
+  <main class="content" id="content">
+
+    <!-- ============ OVERVIEW ============ -->
+    <section id="overview" class="panel active">
+      <h1>Overview <span class="badge-pill live">refreshed 2026-05-09 (ZEC promoted)</span></h1>
+      <p>4 deployed prediction models powering live trading on <strong>BYDFi</strong> at 10× isolated leverage. <strong>4</strong> more ready to deploy this week (FIL, SNX, CHZ, ZEC). 22/22 high-conviction predictions printed within 24 hours over the past 29 days.</p>
+
+      <div class="grid cols-4" style="margin-top: 18px;">
+        <div class="card accent"><div class="card-label">Deployed Models</div><div class="card-value blue">4</div><div class="card-sub">ETH · SOL · DOT · POL</div></div>
+        <div class="card"><div class="card-label">Ready to Deploy</div><div class="card-value green">4</div><div class="card-sub">FIL · SNX · CHZ · <strong>ZEC</strong> (this week)</div></div>
+        <div class="card"><div class="card-label">200t Candidates</div><div class="card-value amber">2</div><div class="card-sub">SAND · XTZ</div></div>
+        <div class="card"><div class="card-label">Total Coins Tested</div><div class="card-value">41</div><div class="card-sub">+1 SHELVED at 200t (MKR)</div></div>
+      </div>
+
+      <h2>Live Trading Window — 2026-04-02 → 2026-05-01</h2>
+      <div class="grid cols-4">
+        <div class="card"><div class="card-label">Print rate</div><div class="card-value green">22/22</div><div class="card-sub">100% within 24hr</div></div>
+        <div class="card"><div class="card-label">Median TTP</div><div class="card-value">6.0h</div><div class="card-sub">Mean 7.3h · Max 21h</div></div>
+        <div class="card"><div class="card-label">Avg overshoot</div><div class="card-value">3.5×</div><div class="card-sub">MFE / |predicted|</div></div>
+        <div class="card"><div class="card-label">Worst MAE</div><div class="card-value amber">-6.93%</div><div class="card-sub">DOT 04/13 · -69% at 10×</div></div>
+      </div>
+
+      <h2>Strategy Backtests (19 non-BTC trades, $1,000 start)</h2>
+      <div class="grid cols-3">
+        <div class="card"><div class="card-label">DCA -2% + ride overshoots <small>(Half A)</small></div><div class="card-value green">+3,618%</div><div class="card-sub">$1,000 → $37,182</div></div>
+        <div class="card"><div class="card-label">DCA -2% + TP at target <small>(Half B)</small></div><div class="card-value blue">+1,315%</div><div class="card-sub">$1,000 → $14,155</div></div>
+        <div class="card accent"><div class="card-label">50/50 Split <small>(DEPLOYED)</small></div><div class="card-value amber">~+2,400%</div><div class="card-sub">~$1,000 → ~$25,000</div></div>
+      </div>
+
+      <h2>Status Legend</h2>
+      <div style="display:flex; flex-wrap: wrap; gap: 8px;">
+        <span class="badge-status DEPLOYED">Deployed</span>
+        <span class="badge-status READY">Ready</span>
+        <span class="badge-status CANDIDATE">Candidate</span>
+        <span class="badge-status SHELVED">Shelved</span>
+        <span class="badge-status FAILED">Failed</span>
+        <span class="badge-status LEGACY">Legacy</span>
+      </div>
+
+      <h2>Quick links</h2>
+      <div class="grid cols-2">
+        <div class="doc-card" data-doc-jump="models">
+          <div class="doc-title">→ Sortable model comparison</div>
+          <div class="doc-desc">8 tradeable models with PF, WF score, threshold, sector. Click a row to see per-coin detail.</div>
+        </div>
+        <div class="doc-card" data-doc-jump="coins">
+          <div class="doc-title">→ Full coin browser</div>
+          <div class="doc-desc">All 41 coins ever tested. Filter by status, sort by any column, click to drill in.</div>
+        </div>
+        <div class="doc-card" data-doc-jump="trades">
+          <div class="doc-title">→ Live trade log</div>
+          <div class="doc-desc">22 high-conviction trades with MAE / MFE / TTP / overshoot — the data the bot replays.</div>
+        </div>
+        <div class="doc-card" data-doc-jump="strategy">
+          <div class="doc-title">→ Strategy comparison</div>
+          <div class="doc-desc">10 backtested variants ranked by return. Why we deploy 50/50 split with DCA -2%.</div>
+        </div>
+        <div class="doc-card" data-doc-jump="timeline">
+          <div class="doc-title">→ 61-step project timeline</div>
+          <div class="doc-desc">Decision log from 1hr training pivot to current 7-model state.</div>
+        </div>
+        <div class="doc-card" data-doc-jump="bot">
+          <div class="doc-title">→ Bot status</div>
+          <div class="doc-desc">MVP framework, kill switches, BYDFi adapter pending, time-to-live estimate.</div>
+        </div>
+      </div>
+
+      <p class="footer-note">Open <code>documentation/</code> .md files in any markdown viewer for the full text. This dashboard is the navigator.</p>
+    </section>
+
+    <!-- ============ MODELS ============ -->
+    <section id="models" class="panel">
+      <h1>Tradeable Models</h1>
+      <p>Sortable. Click any row for the full coin detail.</p>
+      <table id="modelsTable">
+        <thead><tr>
+          <th data-key="symbol">Symbol <span class="sort-arrow"></span></th>
+          <th data-key="status">Status <span class="sort-arrow"></span></th>
+          <th data-key="sector">Sector <span class="sort-arrow"></span></th>
+          <th class="numeric" data-key="threshold">Threshold % <span class="sort-arrow"></span></th>
+          <th class="numeric" data-key="holdoutPF">Holdout PF <span class="sort-arrow"></span></th>
+          <th class="numeric" data-key="wfScore">WF score <span class="sort-arrow"></span></th>
+          <th class="numeric" data-key="wfAvgPF">WF avg PF <span class="sort-arrow"></span></th>
+          <th data-key="liveSince">Live since <span class="sort-arrow"></span></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- ============ COINS ============ -->
+    <section id="coins" class="panel">
+      <h1>All 41 Coins Tested</h1>
+      <p>Filter by status, sort by any column. Click any row to drill into per-coin detail.</p>
+      <div class="filter-bar" id="coinFilters">
+        <span style="font-size:12px; color:#8b949e;">Filter:</span>
+        <span class="filter-pill active" data-filter="all">All <small id="cntAll"></small></span>
+        <span class="filter-pill" data-filter="DEPLOYED">Deployed <small id="cntDEPLOYED"></small></span>
+        <span class="filter-pill" data-filter="READY">Ready <small id="cntREADY"></small></span>
+        <span class="filter-pill" data-filter="CANDIDATE">Candidate <small id="cntCANDIDATE"></small></span>
+        <span class="filter-pill" data-filter="SHELVED">Shelved <small id="cntSHELVED"></small></span>
+        <span class="filter-pill" data-filter="FAILED">Failed <small id="cntFAILED"></small></span>
+        <span class="filter-pill" data-filter="LEGACY">Legacy <small id="cntLEGACY"></small></span>
+      </div>
+      <table id="coinsTable">
+        <thead><tr>
+          <th data-key="symbol">Symbol <span class="sort-arrow"></span></th>
+          <th data-key="status">Status <span class="sort-arrow"></span></th>
+          <th data-key="sector">Sector <span class="sort-arrow"></span></th>
+          <th class="numeric" data-key="bars">4hr bars <span class="sort-arrow"></span></th>
+          <th class="numeric" data-key="threshold">Thresh % <span class="sort-arrow"></span></th>
+          <th class="numeric" data-key="smokePF">Smoke PF <span class="sort-arrow"></span></th>
+          <th class="numeric" data-key="smokeDA">Smoke DA % <span class="sort-arrow"></span></th>
+          <th class="numeric" data-key="smokePnL">Smoke PnL % <span class="sort-arrow"></span></th>
+          <th data-key="wfText">WF result <span class="sort-arrow"></span></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- ============ STRATEGY ============ -->
+    <section id="strategy" class="panel">
+      <h1>Strategy</h1>
+      <p>Deployed strategy: <strong>50/50 Split (Half A + Half B)</strong> on BYDFi at 10× isolated leverage. Half A runs DCA -2% + ride overshoots (max return). Half B runs DCA -2% + TP at predicted target (guaranteed profit floor). Both halves enter together on every high-conviction signal.</p>
+
+      <h2>Variant comparison (19 non-BTC trades, $1,000 start, 10× leverage, compounding)</h2>
+      <table id="strategyTable">
+        <thead><tr>
+          <th>Variant</th>
+          <th class="numeric" data-key="result">Result</th>
+          <th class="numeric" data-key="pct">Return %</th>
+          <th>Notes</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+
+      <h2>50/50 Split — entry + exit pseudocode</h2>
+      <pre><code>ON high_conviction_signal(asset, predicted_pct):
+  IF asset NOT IN [ETH, SOL, DOT, POL, FIL, SNX, CHZ, ZEC]: skip
+  IF abs(predicted_pct) &lt; 0.50: skip
+
+  direction  = "LONG" if predicted_pct &gt; 0 else "SHORT"
+  target_pct = abs(predicted_pct)
+  bankroll   = balance(BYDFi)
+  entry      = mark_price(asset)
+
+  # Half A — rides
+  market_order(asset, direction, size=bankroll*0.25, leverage=10x_isolated, half="A")
+  # Half B — TPs at target
+  market_order(asset, direction, size=bankroll*0.25, leverage=10x_isolated, half="B")
+  limit_tp   (asset, direction.opposite, size=bankroll*0.25,
+              price = entry * (1 + target_pct/100 if LONG else 1 - target_pct/100))
+
+  # DCA -2% (one limit per half)
+  dca_price = entry * (1 - 0.02 if LONG else 1 + 0.02)
+  limit_dca(asset, direction, size=bankroll*0.25, price=dca_price, half="A")
+  limit_dca(asset, direction, size=bankroll*0.25, price=dca_price, half="B")
+
+ON 4hr_candle_close:
+  for each open_position WHERE half == "A":
+    if unrealized_pnl_pct(position) &gt;= position.target_pct:
+      close_at_market(position)  # overshoot captured
+
+ON dca_fill(half="B"):
+  place_limit_tp_for_dca_portion(position)  # so Half B is fully covered
+
+ON hourly_heartbeat:
+  for each open_position:
+    if age &gt; 24h: close_at_market(position)  # timeout
+  for each unfilled_dca_order:
+    if age &gt; 2h:
+      cancel(dca_order); market_order(remaining 25%, half=dca_order.half)
+      if half == "B": place_limit_tp_for_dca_portion(...)</code></pre>
+
+      <h2>Why BYDFi (not HyperLiquid)</h2>
+      <table>
+        <thead><tr><th></th><th>HyperLiquid</th><th>BYDFi (deployed)</th></tr></thead>
+        <tbody>
+          <tr><td>Liquidation distance at 10× isolated</td><td class="numeric">~5%</td><td class="numeric"><strong>~9.2%</strong></td></tr>
+          <tr><td>Perp pairs we need</td><td>ETH, SOL, DOT, POL</td><td>ETH, SOL, DOT, POL — confirmed</td></tr>
+          <tr><td>Fees</td><td>~0.04% round-trip (maker)</td><td>~0.04% round-trip (maker)</td></tr>
+          <tr><td>Bot SDK status</td><td><code>hyperliquid-python-sdk</code> initial integration done</td><td><strong>Adapter in progress</strong> — see Bot Status</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Risk &amp; abandonment triggers</h2>
+      <table>
+        <thead><tr><th>Trigger</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>Print rate over rolling 10 trades drops below 90%</td><td>Pause new entries · Telegram alert</td></tr>
+          <tr><td>Print rate drops below 87%</td><td><strong>STOP TRADING</strong> · roll back to v3 (50/50 scale-out) with -3% SL</td></tr>
+          <tr><td>Any trade liquidates</td><td>STOP · root-cause · re-enable -3% SL on full position</td></tr>
+          <tr><td>Any trade hits MAE worse than -7%</td><td>Alert (near-liquidation on HL math; comfortable on BYDFi)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ============ TRADES ============ -->
+    <section id="trades" class="panel">
+      <h1>Live Trades — 22 High-Conviction Predictions</h1>
+      <p>Source of truth: Supabase, <code>WHERE is_high_conviction = TRUE</code>. Every trade printed within 24 hours over the 29-day window 2026-04-02 → 2026-05-01.</p>
+
+      <h2>Headline stats</h2>
+      <div class="grid cols-4">
+        <div class="card"><div class="card-label">Print rate</div><div class="card-value green">22/22</div><div class="card-sub">100% within 24hr</div></div>
+        <div class="card"><div class="card-label">Median TTP</div><div class="card-value">6.0h</div><div class="card-sub">Mean 7.3h</div></div>
+        <div class="card"><div class="card-label">4hr direction (non-BTC)</div><div class="card-value">17/19</div><div class="card-sub">89.5%</div></div>
+        <div class="card"><div class="card-label">-3% SL survival</div><div class="card-value">19/22</div><div class="card-sub">86.4%</div></div>
+      </div>
+
+      <h2>Time-to-print distribution</h2>
+      <div id="ttpHisto"></div>
+
+      <h2>By asset</h2>
+      <table id="byAssetTable">
+        <thead><tr>
+          <th>Asset</th>
+          <th class="numeric">Signals</th>
+          <th class="numeric">Avg |Predicted|</th>
+          <th class="numeric">Avg MFE</th>
+          <th class="numeric">Avg MAE</th>
+          <th class="numeric">Avg TTP (h)</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+
+      <h2>Full trade log</h2>
+      <table id="tradesTable">
+        <thead><tr>
+          <th class="numeric" data-key="num">#</th>
+          <th data-key="asset">Asset</th>
+          <th data-key="date">Date (UTC)</th>
+          <th data-key="dir">Dir</th>
+          <th class="numeric" data-key="predicted">Predicted %</th>
+          <th class="numeric" data-key="mae">MAE %</th>
+          <th class="numeric" data-key="mfe">MFE %</th>
+          <th class="numeric" data-key="ttp">TTP (h)</th>
+          <th class="numeric" data-key="overshoot">Overshoot</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- ============ BOT ============ -->
+    <section id="bot" class="panel">
+      <h1>Trading Bot Status</h1>
+      <p><span class="badge-status CANDIDATE">MVP COMPLETE · NOT YET LIVE</span> · BYDFi adapter pending, then CIL Cursor systemd integration. Realistic live date: <strong>2-3 weeks</strong>.</p>
+
+      <h2>Snapshot</h2>
+      <ul class="meta-list">
+        <li><span class="label">Repo</span><span class="val"><code>hyperliquid-bot/</code> (renaming to <code>bydfi-bot/</code>)</span></li>
+        <li><span class="label">Original SDK</span><span class="val"><code>hyperliquid-python-sdk</code> integrated · all order types working</span></li>
+        <li><span class="label">Target exchange</span><span class="val"><strong>BYDFi</strong> · 10× isolated · ~9.2% liquidation distance</span></li>
+        <li><span class="label">Strategy</span><span class="val">50/50 Split (Half A + Half B) — see Strategy panel</span></li>
+        <li><span class="label">DCA fill → Half B TP</span><span class="val"><span class="badge-pill live">FIXED</span> via <code>reconciliation.py</code></span></li>
+        <li><span class="label">Live status</span><span class="val">Compiles clean · unit tests pass · paper-trade dry run pending</span></li>
+        <li><span class="label">Next blocker</span><span class="val">BYDFi REST + WebSocket adapter in <code>order_manager.py</code></span></li>
+        <li><span class="label">Final blocker</span><span class="val">CIL Cursor handoff · systemd service on VPS</span></li>
+      </ul>
+
+      <h2>Modules built (compiles, unit-tested)</h2>
+      <table>
+        <thead><tr><th>Module</th><th>File</th><th>Purpose</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Signal poller</td><td><code>signal_poller.py</code></td><td>Polls Supabase for new high-conviction predictions</td><td><span class="badge-pill live">Done</span></td></tr>
+          <tr><td>Order manager</td><td><code>order_manager.py</code></td><td>Places/cancels/tracks all orders</td><td><span class="badge-pill warn">HL done · BYDFi TODO</span></td></tr>
+          <tr><td>Position tracker</td><td><code>position_tracker.py</code></td><td>Per-(signal, half) state, DCA, MAE/MFE</td><td><span class="badge-pill live">Done</span></td></tr>
+          <tr><td>Heartbeat</td><td><code>heartbeat.py</code></td><td>Hourly DCA timeout + position timeout + MAE/MFE update</td><td><span class="badge-pill live">Done</span></td></tr>
+          <tr><td>Candle checker</td><td><code>candle_checker.py</code></td><td>00/04/08/12/16/20 UTC — Half A overshoot exit</td><td><span class="badge-pill live">Done</span></td></tr>
+          <tr><td>Reconciliation</td><td><code>reconciliation.py</code></td><td>State sync · Half B target TP on DCA fill</td><td><span class="badge-pill live">Fixed</span></td></tr>
+          <tr><td>Notifier</td><td><code>notifier.py</code></td><td>Telegram alerts on every event</td><td><span class="badge-pill live">Done</span></td></tr>
+          <tr><td>State persistence</td><td><code>state.py</code></td><td>JSON save/load — bot survives restart</td><td><span class="badge-pill live">Done</span></td></tr>
+          <tr><td>Kill switches</td><td><code>kill_switch.py</code></td><td>Auto-stop on liquidation, MAE > -7%, print rate &lt; 87%</td><td><span class="badge-pill live">Done</span></td></tr>
+          <tr><td>DB layer</td><td><code>db.py</code></td><td>Supabase helpers for all <code>bot_*</code> tables</td><td><span class="badge-pill live">Done</span></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Asset whitelist (target after FIL/SNX/CHZ/ZEC deploy)</h2>
+      <pre><code>TRADEABLE_ASSETS = {
+    "ETH": {"perp_pair": "ETH-USDT", "leverage": 10, "min_pred_pct": 0.50},
+    "SOL": {"perp_pair": "SOL-USDT", "leverage": 10, "min_pred_pct": 0.50},
+    "DOT": {"perp_pair": "DOT-USDT", "leverage": 10, "min_pred_pct": 0.50},
+    "POL": {"perp_pair": "POL-USDT", "leverage": 10, "min_pred_pct": 0.50},
+    "FIL": {"perp_pair": "FIL-USDT", "leverage": 10, "min_pred_pct": 0.50},
+    "SNX": {"perp_pair": "SNX-USDT", "leverage": 10, "min_pred_pct": 0.50},
+    "CHZ": {"perp_pair": "CHZ-USDT", "leverage": 10, "min_pred_pct": 0.50},
+    "ZEC": {"perp_pair": "ZEC-USDT", "leverage": 10, "min_pred_pct": 1.13},
+}
+# BTC excluded (0/3 on 4hr direction). MKR excluded (200t WF FRAGILE).</code></pre>
+
+      <h2>Kill switches</h2>
+      <table>
+        <thead><tr><th>Switch</th><th>Trigger</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>Liquidation</td><td>Position drops to 0 unexpectedly</td><td>Stop all · alert · manual mode</td></tr>
+          <tr><td>MAE warning</td><td>Open pos hits unrealized P/L &lt; -70% (= -7% raw at 10×)</td><td>Telegram alert (don't auto-close)</td></tr>
+          <tr><td>Print rate critical</td><td>Rolling 10-trade print rate &lt; 87%</td><td>STOP new entries · close all positions</td></tr>
+          <tr><td>Print rate warning</td><td>Rolling 10-trade print rate &lt; 90%</td><td>Pause new entries · alert · manual review</td></tr>
+          <tr><td>Manual pause</td><td><code>PAUSE</code> env var or <code>state.json::pause = true</code></td><td>Skip new entries · let existing resolve</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ============ INFRA ============ -->
+    <section id="infra" class="panel">
+      <h1>Infrastructure</h1>
+
+      <h2>Hostinger KVM 2 — VPS</h2>
+      <ul class="meta-list">
+        <li><span class="label">Host</span><span class="val"><code>YOUR_VPS_HOSTNAME</code> · YOUR_VPS_IP</span></li>
+        <li><span class="label">OS</span><span class="val">Ubuntu 24.04 LTS</span></li>
+        <li><span class="label">CPU / RAM / Disk</span><span class="val">2 vCPU · 8 GB · 100 GB NVMe</span></li>
+        <li><span class="label">Cost</span><span class="val">$8.99/mo ($14.99 on renewal)</span></li>
+        <li><span class="label">App path</span><span class="val"><code>/var/www/crypto-innovate-labs/prediction_models/</code></span></li>
+        <li><span class="label">Currently running</span><span class="val">5 prediction pipelines (BTC, ETH, SOL, DOT, POL) + Next.js dashboard</span></li>
+        <li><span class="label">Projected at 8 pipelines + bot</span><span class="val">~28% RAM · ~6-11% CPU · plenty of headroom</span></li>
+      </ul>
+
+      <h2>Cron schedule (UTC)</h2>
+      <pre><code>BTC pipeline (LIVE since 2026-03-29) — predictions for dashboard, NOT traded:
+  :00 (every 4hr)    predict.py                    -&gt; btc_predictions
+  :02 (every hour)   backfill_1hr_candles.py
+  :20 (every hour)   enrich_predictions.py
+
+ETH pipeline (LIVE since 2026-04-12):
+  :03 (every hour)   backfill_eth_1hr_candles.py
+  :04 (every 4hr)    predict_eth.py                -&gt; eth_predictions (2 rows: A/B)
+  :22 (every hour)   enrich_eth_predictions.py
+
+SOL pipeline (LIVE since 2026-04-15):  :05 / :06 / :24
+DOT pipeline (LIVE since 2026-04-15):  :07 / :08 / :26
+POL pipeline (LIVE since 2026-04-15 — uses POLUSD): :09 / :10 / :28
+
+PLANNED (this week):
+  FIL pipeline:  :11 / :12 / :30
+  SNX pipeline:  :13 / :14 / :32
+  CHZ pipeline:  :15 / :16 / :34</code></pre>
+
+      <h2>Supabase</h2>
+      <ul class="meta-list">
+        <li><span class="label">Tier</span><span class="val">NANO (free) · 0.5 GB Postgres memory</span></li>
+        <li><span class="label">Disk used</span><span class="val">~0.4 GB / 8 GB provisioned</span></li>
+        <li><span class="label">Database size</span><span class="val">~30 MB today · ~85 MB after 1 year of 8 pipelines + bot</span></li>
+        <li><span class="label">Migrations applied</span><span class="val">btc · eth · 027 (sol+dot) · 030 (matic) · <em>031-034 pending for FIL/SNX/CHZ/ZEC</em></span></li>
+        <li><span class="label">Recommended upgrade</span><span class="val">Pro ($25/mo) the day the bot trades live with real money — for daily backups</span></li>
+      </ul>
+
+      <h2>Total monthly cost</h2>
+      <table>
+        <thead><tr><th>Stage</th><th>VPS</th><th>Supabase</th><th class="numeric">Total</th></tr></thead>
+        <tbody>
+          <tr><td>Today</td><td>KVM 2 ($8.99)</td><td>Free</td><td class="numeric"><strong>$8.99/mo</strong></td></tr>
+          <tr><td>Once bot trades live</td><td>KVM 2 ($8.99)</td><td>Pro ($25)</td><td class="numeric"><strong>$33.99/mo</strong></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Architecture</h2>
+      <pre><code>LOCAL PC (RTX 4090) — TRAINING ONLY
+  Train models -&gt; deploy winners to VPS
+        |
+        v
+HOSTINGER KVM 2 (YOUR_VPS_IP) — LIVE INFERENCE
+  /var/www/crypto-innovate-labs/prediction_models/
+  5 cron pipelines (BTC, ETH, SOL, DOT, POL) — soon 8 with FIL/SNX/CHZ/ZEC
+  Also runs cryptoinnovatelabs.com (Next.js + PM2)
+        |
+        v
+SUPABASE (free tier)
+  {asset}_predictions + {asset}_candles_1hr  for each asset
+  bot_signals, bot_orders, bot_trades, bot_balance_snapshots, bot_events
+        |
+        v
+DASHBOARD (cryptoinnovatelabs.com)
+  Live asset selector, predictions, charts
+        |
+        v
+BYDFI BOT (target: systemd on VPS)
+  Reads predictions -&gt; places orders -&gt; logs to bot_*</code></pre>
+    </section>
+
+    <!-- ============ TIMELINE ============ -->
+    <section id="timeline" class="panel">
+      <h1>Project Timeline — 58 steps</h1>
+      <p>Decision log from the 1hr training pivot to the current 7-model state. Timeline numbers are referenced by other systems and are append-only.</p>
+      <div class="timeline" id="timelineList"></div>
+    </section>
+
+    <!-- ============ DOCS ============ -->
+    <section id="docs" class="panel">
+      <h1>Documentation Files</h1>
+      <p>All <code>.md</code> files live alongside this <code>index.html</code> in the <code>documentation/</code> folder. Click any card for the full file in your browser, or open it in your markdown editor of choice.</p>
+      <div class="grid cols-2" id="docsGrid"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Coin / model detail modal -->
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true">
+  <div class="modal" id="modalCard">
+    <div class="modal-head">
+      <h2 id="modalTitle"></h2>
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/*============================================================
+  DATA
+=============================================================*/
+
+const COINS = [
+  // DEPLOYED
+  { symbol:"ETH", sector:"L1 (Ethereum)", status:"DEPLOYED", bars:3427, threshold:0.682, smokePF:1.797, smokeDA:null, smokeTrades:null, smokePnL:null, holdoutPF:1.140, wfText:"6/6 ROBUST", wfRobust:"6/6", wfAvgPF:1.775, wfAvgPnL:11.97, wfWorstPF:1.008, wfWorstPnL:0.09, liveSince:"2026-04-12", model:"eth_q50_baseline + two-stage A/B", why:"Most robust large-cap; A/B with two-stage variant; 5/7 experiments profitable. CLEAN bias audit." },
+  { symbol:"SOL", sector:"L1 (Solana)", status:"DEPLOYED", bars:9942, threshold:1.053, smokePF:1.22, smokeDA:null, smokeTrades:null, smokePnL:null, holdoutPF:1.790, wfText:"5/6 ROBUST", wfRobust:"5/6", wfAvgPF:2.141, wfAvgPnL:15.96, wfWorstPF:0.896, wfWorstPnL:-15.13, liveSince:"2026-04-15", model:"sol_q50_lowreg", why:"Highest holdout PF (1.79) AND highest avg WF PF (2.141) in program. Selective trader (2.4% trade rate). One losing window in 2023 H2 with 172 trades = under-tuned at 20t." },
+  { symbol:"DOT", sector:"L1 (Polkadot)", status:"DEPLOYED", bars:11765, threshold:0.918, smokePF:1.43, smokeDA:null, smokeTrades:null, smokePnL:null, holdoutPF:1.295, wfText:"6/6 ROBUST", wfRobust:"6/6", wfAvgPF:1.414, wfAvgPnL:17.59, wfWorstPF:1.027, wfWorstPnL:1.62, liveSince:"2026-04-15", model:"dot_q50_lowreg (lowreg deployed; pseudohuber won holdout PF 1.619 but not deployed)", why:"6/7 experiments profitable (best ratio). Pseudohuber won holdout, lowreg won walk-forward — deploy WF winner." },
+  { symbol:"POL", sector:"L2 (Polygon)", status:"DEPLOYED", bars:8485, threshold:0.941, smokePF:1.276, smokeDA:51.25, smokeTrades:359, smokePnL:65.55, holdoutPF:1.213, wfText:"5/5 ROBUST", wfRobust:"5/5", wfAvgPF:1.253, wfAvgPnL:14.30, wfWorstPF:1.039, wfWorstPnL:3.89, liveSince:"2026-04-15", model:"matic_q50_lowreg (Kraken pair POLUSD)", why:"Only L2 to pass — Polygon's price action is uniquely structured among L2s. High signal frequency (15.5% trade rate). MATIC -> POL ticker rebrand handled. W6 has no test data (data ends 2025-03-31)." },
+
+  // LEGACY
+  { symbol:"BTC", sector:"L1 (Bitcoin)", status:"LEGACY", bars:1701, threshold:0.12, smokePF:1.19, smokeDA:null, smokeTrades:null, smokePnL:null, holdoutPF:1.303, wfText:"2/6 FRAGILE", wfRobust:"2/6", wfAvgPF:0.984, wfAvgPnL:-19.11, wfWorstPF:0.748, wfWorstPnL:-62.50, liveSince:"2026-03-29 (deprecated 2026-04-20)", model:"xgb_q50_lowreg", why:"0/3 high-conviction direction in live trading. Threshold 0.12% too tight to clear 0.04% round-trip fee meaningfully. FRAGILE WF (only 2 of 6 windows profitable, lost -62.5% in 2023 H1). Pipeline keeps running for the dashboard, not traded." },
+
+  // READY
+  { symbol:"FIL", sector:"Storage", status:"READY", bars:null, threshold:0.842, smokePF:1.635, smokeDA:null, smokeTrades:null, smokePnL:83, holdoutPF:0.988, wfText:"5/6 ROBUST (200t)", wfRobust:"5/6", wfAvgPF:1.550, wfAvgPnL:27.46, wfWorstPF:0.727, wfWorstPnL:-15.77, liveSince:null, model:"fil_q50_lowreg", why:"200t IMPROVED over 20t (1.363 -> 1.550). Worst window painful but 5 of 6 strongly profitable. Storage sector uncorrelated to L1/L2 basket." },
+  { symbol:"SNX", sector:"DeFi (Synthetics)", status:"READY", bars:11582, threshold:1.347, smokePF:1.166, smokeDA:47.90, smokeTrades:405, smokePnL:76.91, holdoutPF:1.665, wfText:"6/6 ROBUST (200t)", wfRobust:"6/6", wfAvgPF:1.452, wfAvgPnL:32.99, wfWorstPF:1.039, wfWorstPnL:4.08, liveSince:null, model:"snx_q50_lowreg", why:"BEST WF in program — zero losing windows. Worst window still positive (+4%). 200t holdout 242 trades, +138% PnL. Threshold 1.347% means very selective signals." },
+  { symbol:"CHZ", sector:"Sports / fan tokens", status:"READY", bars:9774, threshold:0.576, smokePF:2.518, smokeDA:71.43, smokeTrades:56, smokePnL:41.34, holdoutPF:3.970, wfText:"6/6 ROBUST (200t)", wfRobust:"6/6", wfAvgPF:1.291, wfAvgPnL:16.14, wfWorstPF:1.048, wfWorstPnL:2.08, liveSince:null, model:"chz_q50_lowreg", why:"HIGHEST holdout PF in program (3.970, 37 trades). Uncorrelated sector. Very selective (1.95% trade rate). Low threshold = more frequent signals than SNX." },
+  { symbol:"ZEC", sector:"Privacy", status:"READY", bars:20062, threshold:1.133, smokePF:1.125, smokeDA:54.57, smokeTrades:339, smokePnL:60.16, holdoutPF:1.207, wfText:"5/6 ROBUST (200t, was 4/6 at 20t)", wfRobust:"5/6", wfAvgPF:1.384, wfAvgPnL:4.23, wfWorstPF:0.787, wfWorstPnL:-22.63, liveSince:null, model:"zec_q50_lowreg (promoted 2026-05-09)", why:"200t IMPROVED window count (4/6→5/6) AND avg PF (1.328→1.384). 200t holdout (517 trades, +134% PnL) DOUBLED 10t smoke PnL (339 trades, +60%). Largest data depth in program (20K bars). Worst window W3 2024 H1 was meaningful (-22.6% on 141 over-traded bars) but not MKR-cliff. Privacy sector uncorrelated to current 8-model basket." },
+
+  // CANDIDATES
+  { symbol:"SAND", sector:"Metaverse", status:"CANDIDATE", bars:10100, threshold:1.014, smokePF:1.110, smokeDA:57.04, smokeTrades:135, smokePnL:12.69, holdoutPF:null, wfText:"4/6 ROBUST (20t)", wfRobust:"4/6", wfAvgPF:1.153, wfAvgPnL:6.37, wfWorstPF:0.851, wfWorstPnL:-17.56, liveSince:null, model:"(pending 200t)", why:"Marginal — worst window meaningfully negative. Next 200t target now that ZEC promoted." },
+  { symbol:"XTZ", sector:"L1 (Tezos)", status:"CANDIDATE", bars:15784, threshold:1.070, smokePF:1.031, smokeDA:59.01, smokeTrades:161, smokePnL:5.98, holdoutPF:null, wfText:"4/6 ROBUST (20t, marginal)", wfRobust:"4/6", wfAvgPF:1.051, wfAvgPnL:4.37, wfWorstPF:0.687, wfWorstPnL:-12.51, liveSince:null, model:"(pending 200t)", why:"Highest 200t-overfit risk — smoke barely above 1.0. Similar profile to MKR which degraded at 200t. Lowest priority." },
+
+  // SHELVED at 200t
+  { symbol:"MKR", sector:"DeFi (Maker / lending)", status:"SHELVED", bars:8931, threshold:0.943, smokePF:1.401, smokeDA:52.94, smokeTrades:153, smokePnL:57.71, holdoutPF:1.645, wfText:"3/5 FRAGILE (200t, was 4/5 at 20t)", wfRobust:"3/5", wfAvgPF:1.178, wfAvgPnL:-1.63, wfWorstPF:0.661, wfWorstPnL:-54.83, liveSince:null, model:"mkr_q50_lowreg (kept for reference)", why:"200-trial Optuna over-fit aggressive trading. Window 1 went from PF 1.227 (70 trades) to PF 0.661 (224 trades, -54.83% PnL). Window 6 unevaluable (data ends 2025-06-30). Don't retry without smaller-capacity model." },
+
+  // SHELVED at WF
+  { symbol:"ADA", sector:"L1 (Cardano)", status:"SHELVED", bars:15906, threshold:0.94, smokePF:1.23, smokeDA:null, smokeTrades:null, smokePnL:null, holdoutPF:null, wfText:"3/6 FRAGILE", wfRobust:"3/6", wfAvgPF:1.037, wfAvgPnL:0.08, wfWorstPF:0.661, wfWorstPnL:-8.68, liveSince:null, model:"(shelved)", why:"Smoke had signal but WF inconsistent across regimes. ADA is technically-noisy at 4hr — pattern doesn't generalize across full history." },
+  { symbol:"LINK", sector:"Oracle", status:"SHELVED", bars:8000, threshold:1.07, smokePF:10.35, smokeDA:null, smokeTrades:11, smokePnL:null, holdoutPF:null, wfText:"3/6 FRAGILE", wfRobust:"3/6", wfAvgPF:1.300, wfAvgPnL:2.10, wfWorstPF:0.714, wfWorstPnL:-12.54, liveSince:null, model:"(shelved)", why:"High smoke PF was 11-trade statistical noise, not signal. WF correctly exposed it as fragile." },
+  { symbol:"TIA", sector:"Modular DA layer", status:"SHELVED", bars:4752, threshold:1.4265, smokePF:1.000, smokeDA:53.77, smokeTrades:199, smokePnL:0.07, holdoutPF:null, wfText:"WF FAILED (data range)", wfRobust:"-", wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null, liveSince:null, model:"(shelved)", why:"Only ~4,750 4h bars starting 2023-10-31. Standard 6-window WF needs pre-2023-H1 history. Smoke (PF 1.0 marginal) doesn't justify a custom shorter-history WF." },
+
+  // FAILED smoke (sorted by PF)
+  { symbol:"PENDLE", sector:"DeFi yield", status:"FAILED", bars:3439, threshold:1.391, smokePF:1.050, smokeDA:46.88, smokeTrades:128, smokePnL:4.15, why:"PF > 1 but DA < 52% AND PnL < +20% — failed signal-quality gate." },
+  { symbol:"XRP", sector:"Payments", status:"FAILED", bars:18872, threshold:0.809, smokePF:1.028, smokeDA:52.09, smokeTrades:1390, smokePnL:26.19, why:"PF nominally > 1 but 37.2% trade rate = noise / over-trading, not real signal." },
+  { symbol:"IMX", sector:"L2 (gaming)", status:"FAILED", bars:8422, threshold:1.204, smokePF:0.986, smokeDA:53.49, smokeTrades:129, smokePnL:-1.98, why:"Edge of breakeven, no profit." },
+  { symbol:"SHIB", sector:"Memecoin", status:"FAILED", bars:8952, threshold:0.84, smokePF:0.984, smokeDA:null, smokeTrades:null, smokePnL:null, why:"No signal." },
+  { symbol:"DOGE", sector:"Memecoin", status:"FAILED", bars:13104, threshold:0.86, smokePF:0.978, smokeDA:null, smokeTrades:null, smokePnL:null, why:"No signal." },
+  { symbol:"AVAX", sector:"L1", status:"FAILED", bars:1700, threshold:0.95, smokePF:0.955, smokeDA:null, smokeTrades:null, smokePnL:null, why:"No signal — short data history limits Optuna search." },
+  { symbol:"KAVA", sector:"L1 (DeFi)", status:"FAILED", bars:11968, threshold:1.173, smokePF:0.944, smokeDA:49.56, smokeTrades:113, smokePnL:-6.16, why:"No signal." },
+  { symbol:"SUI", sector:"L1", status:"FAILED", bars:5829, threshold:1.240, smokePF:0.913, smokeDA:48.63, smokeTrades:183, smokePnL:-12.29, why:"No signal." },
+  { symbol:"GRT", sector:"Indexing", status:"FAILED", bars:11032, threshold:1.198, smokePF:0.903, smokeDA:51.06, smokeTrades:94, smokePnL:-9.22, why:"No signal." },
+  { symbol:"CRV", sector:"DeFi (DEX)", status:"FAILED", bars:11582, threshold:1.280, smokePF:0.898, smokeDA:66.67, smokeTrades:6, smokePnL:-1.54, why:"Only 6 trades (high threshold filtered everything) — not a real result." },
+  { symbol:"LTC", sector:"Bitcoin fork", status:"FAILED", bars:3400, threshold:0.81, smokePF:0.875, smokeDA:null, smokeTrades:null, smokePnL:null, why:"Smoke gate failed. (A walk_forward run from earlier shows 5/6 with arithmetic-blown avg PF from one near-zero-loss fold, worst PF 0.798 — but smoke gate is the deploy filter, so LTC stays shelved.)" },
+  { symbol:"ENJ", sector:"Gaming", status:"FAILED", bars:10087, threshold:1.087, smokePF:0.874, smokeDA:51.06, smokeTrades:94, smokePnL:-13.34, why:"No signal." },
+  { symbol:"INJ", sector:"L1 (DeFi)", status:"FAILED", bars:9585, threshold:1.316, smokePF:0.871, smokeDA:46.72, smokeTrades:122, smokePnL:-17.00, why:"No signal." },
+  { symbol:"STX", sector:"Bitcoin layer", status:"FAILED", bars:6994, threshold:1.150, smokePF:0.865, smokeDA:53.03, smokeTrades:66, smokePnL:-6.96, why:"No signal." },
+  { symbol:"COMP", sector:"DeFi (lending)", status:"FAILED", bars:11941, threshold:1.180, smokePF:0.853, smokeDA:50.00, smokeTrades:96, smokePnL:-14.41, why:"No signal." },
+  { symbol:"MANA", sector:"Metaverse", status:"FAILED", bars:11052, threshold:1.034, smokePF:0.830, smokeDA:54.35, smokeTrades:138, smokePnL:-24.38, why:"No signal — DA decent but big PnL drawdown." },
+  { symbol:"UNI", sector:"DeFi (DEX)", status:"FAILED", bars:11418, threshold:1.071, smokePF:0.827, smokeDA:null, smokeTrades:null, smokePnL:null, why:"No signal (bible-recorded; smoke ran via older script)." },
+  { symbol:"ATOM", sector:"L1 (Cosmos)", status:"FAILED", bars:14657, threshold:1.101, smokePF:0.774, smokeDA:null, smokeTrades:null, smokePnL:null, why:"No signal (bible-recorded)." },
+  { symbol:"NEAR", sector:"L1", status:"FAILED", bars:7764, threshold:1.001, smokePF:0.767, smokeDA:null, smokeTrades:null, smokePnL:null, why:"No signal (bible-recorded)." },
+  { symbol:"RENDER", sector:"Compute network", status:"FAILED", bars:3075, threshold:1.249, smokePF:0.553, smokeDA:47.57, smokeTrades:103, smokePnL:-53.90, why:"No signal — actively destroyed capital." },
+  { symbol:"MELANIA", sector:"Memecoin", status:"FAILED", bars:2073, threshold:1.14, smokePF:0.530, smokeDA:null, smokeTrades:null, smokePnL:null, why:"No signal — too short a price history." },
+  { symbol:"SEI", sector:"L1", status:"FAILED", bars:5212, threshold:1.306, smokePF:0.234, smokeDA:28.57, smokeTrades:7, smokePnL:-5.21, why:"WORST smoke result in program — 7 trades, 28% DA." },
+  { symbol:"AAVE", sector:"DeFi (lending)", status:"FAILED", bars:11052, threshold:1.122, smokePF:null, smokeDA:null, smokeTrades:null, smokePnL:null, why:"NO SIGNAL (bible-recorded; smoke ran via older script with no JSON metrics output)." },
+  { symbol:"ARB", sector:"L2 (Arbitrum)", status:"FAILED", bars:6084, threshold:0.962, smokePF:null, smokeDA:null, smokeTrades:null, smokePnL:null, why:"NO SIGNAL (bible-recorded)." },
+  { symbol:"FET", sector:"AI", status:"FAILED", bars:7981, threshold:1.310, smokePF:null, smokeDA:null, smokeTrades:null, smokePnL:null, why:"NO SIGNAL (bible-recorded)." },
+  { symbol:"OP", sector:"L2 (Optimism)", status:"FAILED", bars:4945, threshold:1.178, smokePF:null, smokeDA:null, smokeTrades:null, smokePnL:null, why:"NO SIGNAL (bible-recorded)." },
+  { symbol:"1INCH", sector:"DeFi DEX aggregator", status:"CANDIDATE",
+    bars:9582, threshold:1.010, smokePF:1.364, smokeDA:53.2, smokeTrades:158, smokePnL:46.70,
+    wfText:"4/6 ROBUST", wfRobust:4, wfAvgPF:1.200, wfAvgPnL:null, wfWorstPF:0.936, wfWorstPnL:-7.8,
+    why:"200t holdout PF=0.897 (-16.7%, 182 trades) — below 1.0 but WF rescued: 4/6 ROBUST avg PF 1.200. DeFi aggregator sector; pending 200t re-confirmation." },
+  { symbol:"ACA", sector:"Polkadot DeFi", status:"CANDIDATE",
+    bars:7879, threshold:1.724, smokePF:3.756, smokeDA:70.6, smokeTrades:211, smokePnL:474.11,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"ACH", sector:"Payments", status:"CANDIDATE",
+    bars:7757, threshold:1.199, smokePF:1.066, smokeDA:60.0, smokeTrades:20, smokePnL:1.99,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"ADX", sector:"Ad network", status:"CANDIDATE",
+    bars:5881, threshold:1.364, smokePF:2.713, smokeDA:64.6, smokeTrades:178, smokePnL:244.12,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"AEVO", sector:"Options DEX", status:"FAILED",
+    bars:3393, threshold:1.406, smokePF:nan, smokeDA:nan, smokeTrades:null, smokePnL:null,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"AGLD", sector:"Gaming", status:"CANDIDATE",
+    bars:5021, threshold:1.700, smokePF:2.168, smokeDA:71.4, smokeTrades:7, smokePnL:12.59,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"AIR", sector:"Infrastructure", status:"CANDIDATE",
+    bars:8171, threshold:1.776, smokePF:2.468, smokeDA:67.3, smokeTrades:147, smokePnL:239.85,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"AKT", sector:"Decentralized cloud", status:"FAILED",
+    bars:8483, threshold:1.072, smokePF:0.652, smokeDA:41.7, smokeTrades:48, smokePnL:-16.46,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"ALCX", sector:"DeFi lending", status:"CANDIDATE",
+    bars:7507, threshold:1.224, smokePF:1.158, smokeDA:50.3, smokeTrades:288, smokePnL:47.87,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"ALGO", sector:"L1 (Algorand)", status:"SHELVED",
+    bars:13015, threshold:1.101, smokePF:1.361, smokeDA:57.2, smokeTrades:271, smokePnL:105.09,
+    wfText:"WF not run", wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"200t holdout PF=0.966 (-9.4%, 206 trades) — degraded from smoke 1.361; pre-shelved without WF. Classic smoke overfit." },
+  { symbol:"ALICE", sector:"Gaming NFT", status:"CANDIDATE",
+    bars:6112, threshold:1.556, smokePF:2.089, smokeDA:58.5, smokeTrades:123, smokePnL:159.95,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"ALPHA", sector:"DeFi yield", status:"CANDIDATE",
+    bars:6437, threshold:1.363, smokePF:1.158, smokeDA:51.9, smokeTrades:185, smokePnL:31.87,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"ALT", sector:"L2 (AltLayer)", status:"FAILED",
+    bars:3264, threshold:1.481, smokePF:0.816, smokeDA:72.7, smokeTrades:11, smokePnL:-5.50,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"ANKR", sector:"Web3 infra", status:"CANDIDATE",
+    bars:9996, threshold:1.058, smokePF:1.522, smokeDA:56.9, smokeTrades:51, smokePnL:18.66,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"ANT", sector:"Governance/DAO", status:"FAILED",
+    bars:7770, threshold:1.340, smokePF:null, smokeDA:null, smokeTrades:2, smokePnL:-1.06,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"APE", sector:"NFT/Gaming", status:"CANDIDATE",
+    bars:8308, threshold:1.082, smokePF:1.524, smokeDA:64.7, smokeTrades:34, smokePnL:17.27,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"API3", sector:"Oracle", status:"FAILED",
+    bars:7668, threshold:1.207, smokePF:1.144, smokeDA:49.1, smokeTrades:53, smokePnL:11.14,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"APT", sector:"L1 (Aptos)", status:"FAILED",
+    bars:7006, threshold:1.021, smokePF:0.982, smokeDA:53.3, smokeTrades:240, smokePnL:-3.58,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"APU", sector:"Memecoin", status:"CANDIDATE",
+    bars:2486, threshold:1.968, smokePF:6.904, smokeDA:78.6, smokeTrades:14, smokePnL:21.82,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"ARKM", sector:"Intelligence platform", status:"FAILED",
+    bars:3458, threshold:1.434, smokePF:0.679, smokeDA:43.8, smokeTrades:16, smokePnL:-7.76,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"ARPA", sector:"Privacy/compute", status:"FAILED",
+    bars:6544, threshold:1.151, smokePF:0.837, smokeDA:47.4, smokeTrades:156, smokePnL:-27.65,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"AR", sector:"Permaweb storage", status:"FAILED",
+    bars:1623, threshold:1.215, smokePF:1.618, smokeDA:50.0, smokeTrades:2, smokePnL:0.19,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"ASTR", sector:"L1 (Astar)", status:"CANDIDATE",
+    bars:8617, threshold:1.140, smokePF:1.178, smokeDA:54.5, smokeTrades:200, smokePnL:25.11,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"ATH", sector:"DeFi", status:"FAILED",
+    bars:2486, threshold:1.203, smokePF:0.651, smokeDA:45.5, smokeTrades:77, smokePnL:-31.86,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"ATLAS", sector:"Gaming (Star Atlas)", status:"CANDIDATE",
+    bars:8392, threshold:1.389, smokePF:3.243, smokeDA:69.5, smokeTrades:59, smokePnL:63.22,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"AUDIO", sector:"Music streaming", status:"FAILED",
+    bars:7631, threshold:1.316, smokePF:1.149, smokeDA:49.3, smokeTrades:144, smokePnL:17.49,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"AXS", sector:"Gaming (Axie)", status:"FAILED",
+    bars:9775, threshold:1.000, smokePF:0.890, smokeDA:47.8, smokeTrades:228, smokePnL:-20.15,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"BABY", sector:"Meme/L1", status:"FAILED",
+    bars:1686, threshold:1.213, smokePF:0.726, smokeDA:47.4, smokeTrades:57, smokePnL:-8.55,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"BADGER", sector:"BTC DeFi", status:"CANDIDATE",
+    bars:8491, threshold:1.271, smokePF:1.380, smokeDA:48.2, smokeTrades:278, smokePnL:83.44,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"BAL", sector:"DeFi DEX (Balancer)", status:"FAILED",
+    bars:10785, threshold:1.189, smokePF:0.999, smokeDA:54.9, smokeTrades:133, smokePnL:-0.12,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"BAND", sector:"Oracle", status:"FAILED",
+    bars:9088, threshold:1.177, smokePF:0.793, smokeDA:48.5, smokeTrades:303, smokePnL:-59.63,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"BAT", sector:"Browser ad token", status:"FAILED",
+    bars:13875, threshold:1.042, smokePF:0.870, smokeDA:52.1, smokeTrades:213, smokePnL:-34.53,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"BCH", sector:"Bitcoin fork", status:"CANDIDATE",
+    bars:18421, threshold:0.887, smokePF:1.311, smokeDA:51.4, smokeTrades:70, smokePnL:20.65,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"BEAM", sector:"Gaming/privacy", status:"FAILED",
+    bars:3775, threshold:1.431, smokePF:0.947, smokeDA:48.4, smokeTrades:155, smokePnL:-6.52,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"BICO", sector:"Web3 middleware", status:"CANDIDATE",
+    bars:7503, threshold:1.367, smokePF:1.366, smokeDA:54.2, smokeTrades:96, smokePnL:38.35,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"BIGTIME", sector:"Gaming NFT", status:"FAILED",
+    bars:3089, threshold:1.527, smokePF:0.579, smokeDA:38.5, smokeTrades:13, smokePnL:-6.43,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"BIT", sector:"Exchange token", status:"CANDIDATE",
+    bars:6782, threshold:1.632, smokePF:2.163, smokeDA:64.3, smokeTrades:238, smokePnL:267.85,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"BLUR", sector:"NFT marketplace", status:"FAILED",
+    bars:6252, threshold:1.232, smokePF:0.612, smokeDA:37.1, smokeTrades:35, smokePnL:-17.48,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"BLZ", sector:"Decentralized storage", status:"FAILED",
+    bars:7071, threshold:1.137, smokePF:0.864, smokeDA:45.0, smokeTrades:40, smokePnL:-10.10,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"BNB", sector:"Exchange token (BSC)", status:"FAILED",
+    bars:1659, threshold:0.536, smokePF:0.467, smokeDA:53.6, smokeTrades:28, smokePnL:-7.95,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"BNC", sector:"Liquid staking", status:"CANDIDATE",
+    bars:8408, threshold:1.609, smokePF:7.186, smokeDA:64.9, smokeTrades:316, smokePnL:672.94,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"BNT", sector:"DeFi DEX (Bancor)", status:"FAILED",
+    bars:8391, threshold:1.093, smokePF:0.820, smokeDA:44.8, smokeTrades:96, smokePnL:-14.84,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"BOBA", sector:"L2", status:"CANDIDATE",
+    bars:6439, threshold:1.105, smokePF:1.117, smokeDA:56.1, smokeTrades:139, smokePnL:14.08,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"BODEN", sector:"Memecoin (political)", status:"CANDIDATE",
+    bars:3340, threshold:2.273, smokePF:1.324, smokeDA:52.9, smokeTrades:225, smokePnL:89.67,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"BOND", sector:"DeFi bonds", status:"FAILED",
+    bars:7591, threshold:1.342, smokePF:0.797, smokeDA:58.9, smokeTrades:73, smokePnL:-40.88,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"BONK", sector:"Solana memecoin", status:"CANDIDATE",
+    bars:4440, threshold:1.537, smokePF:inf, smokeDA:100.0, smokeTrades:2, smokePnL:13.11,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"BRICK", sector:"Social token", status:"CANDIDATE",
+    bars:4648, threshold:1.357, smokePF:1.117, smokeDA:53.9, smokeTrades:167, smokePnL:34.63,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"BSX", sector:"L2 DEX", status:"CANDIDATE",
+    bars:7349, threshold:1.662, smokePF:2.834, smokeDA:66.2, smokeTrades:207, smokePnL:510.74,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"BTT", sector:"BitTorrent token", status:"CANDIDATE",
+    bars:7636, threshold:1.176, smokePF:2.236, smokeDA:61.8, smokeTrades:220, smokePnL:92.45,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"C98", sector:"DeFi wallet", status:"CANDIDATE",
+    bars:4599, threshold:1.616, smokePF:1.874, smokeDA:58.8, smokeTrades:80, smokePnL:82.05,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"CELO", sector:"L1 mobile", status:"FAILED",
+    bars:1742, threshold:1.048, smokePF:null, smokeDA:null, smokeTrades:2, smokePnL:-2.33,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"CELR", sector:"Interoperability", status:"CANDIDATE",
+    bars:6572, threshold:1.294, smokePF:1.258, smokeDA:57.2, smokeTrades:264, smokePnL:50.29,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"CFG", sector:"RWA DeFi", status:"CANDIDATE",
+    bars:7854, threshold:1.159, smokePF:1.906, smokeDA:57.3, smokeTrades:124, smokePnL:111.45,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"CHR", sector:"Browser NFT", status:"CANDIDATE",
+    bars:6842, threshold:1.365, smokePF:1.281, smokeDA:60.9, smokeTrades:46, smokePnL:15.77,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"CLOUD", sector:"Decentralized cloud", status:"CANDIDATE",
+    bars:3133, threshold:1.032, smokePF:1.277, smokeDA:53.1, smokeTrades:177, smokePnL:43.24,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"COTI", sector:"Payments", status:"FAILED",
+    bars:7676, threshold:1.202, smokePF:1.069, smokeDA:50.0, smokeTrades:110, smokePnL:8.81,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"CPOOL", sector:"DeFi lending", status:"FAILED",
+    bars:3031, threshold:1.826, smokePF:0.747, smokeDA:39.8, smokeTrades:93, smokePnL:-42.99,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"CQT", sector:"Blockchain data", status:"CANDIDATE",
+    bars:9483, threshold:1.528, smokePF:1.101, smokeDA:39.1, smokeTrades:235, smokePnL:50.10,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"CSM", sector:"Parachain", status:"CANDIDATE",
+    bars:4684, threshold:2.835, smokePF:7.252, smokeDA:67.3, smokeTrades:449, smokePnL:2277.43,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"CTSI", sector:"Compute oracle", status:"CANDIDATE",
+    bars:9212, threshold:1.272, smokePF:1.117, smokeDA:55.4, smokeTrades:242, smokePnL:27.84,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"CVC", sector:"Identity", status:"CANDIDATE",
+    bars:6473, threshold:1.322, smokePF:1.151, smokeDA:58.7, smokeTrades:75, smokePnL:10.68,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"CVX", sector:"DeFi (Convex/Curve)", status:"CANDIDATE",
+    bars:7851, threshold:1.224, smokePF:1.251, smokeDA:50.5, smokeTrades:103, smokePnL:27.21,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"CXT", sector:"Infrastructure", status:"FAILED",
+    bars:3042, threshold:1.269, smokePF:0.906, smokeDA:55.3, smokeTrades:123, smokePnL:-18.48,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"DASH", sector:"Privacy payments", status:"SHELVED",
+    bars:19087, threshold:1.022, smokePF:1.155, smokeDA:54.5, smokeTrades:437, smokePnL:81.58,
+    wfText:"1/6 FRAGILE", wfRobust:1, wfAvgPF:0.863, wfAvgPnL:null, wfWorstPF:0.586, wfWorstPnL:-30.1,
+    why:"200t holdout PF=0.899 (-53.1%, 353 trades) — catastrophic degradation. WF 1/6 FRAGILE confirmed. Highest smoke trades but worst WF outcome in batch." },
+  { symbol:"DENT", sector:"Mobile data", status:"CANDIDATE",
+    bars:7501, threshold:1.096, smokePF:1.332, smokeDA:54.5, smokeTrades:123, smokePnL:37.18,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"DRIFT", sector:"Solana DEX", status:"FAILED",
+    bars:3266, threshold:1.450, smokePF:0.838, smokeDA:47.6, smokeTrades:275, smokePnL:-46.90,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"DYDX", sector:"Perp DEX", status:"CANDIDATE",
+    bars:9395, threshold:1.284, smokePF:1.138, smokeDA:64.3, smokeTrades:70, smokePnL:12.43,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"DYM", sector:"Modular L1", status:"FAILED",
+    bars:4162, threshold:1.416, smokePF:0.869, smokeDA:47.8, smokeTrades:387, smokePnL:-58.37,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"EDGE", sector:"CDN/compute", status:"FAILED",
+    bars:1776, threshold:1.667, smokePF:1.083, smokeDA:42.9, smokeTrades:7, smokePnL:2.01,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"EGLD", sector:"L1 (MultiversX)", status:"FAILED",
+    bars:7759, threshold:0.872, smokePF:0.961, smokeDA:48.4, smokeTrades:223, smokePnL:-6.60,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"EIGEN", sector:"EigenLayer restaking", status:"FAILED",
+    bars:2740, threshold:1.699, smokePF:0.943, smokeDA:58.3, smokeTrades:12, smokePnL:-1.22,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"ENA", sector:"Synthetic USD", status:"FAILED",
+    bars:3475, threshold:1.631, smokePF:1.003, smokeDA:50.0, smokeTrades:8, smokePnL:0.04,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"ENS", sector:"Name service", status:"CANDIDATE",
+    bars:8109, threshold:1.207, smokePF:1.025, smokeDA:57.7, smokeTrades:123, smokePnL:2.88,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"EOS", sector:"L1", status:"READY",
+    bars:16452, threshold:0.884, smokePF:1.211, smokeDA:53.4, smokeTrades:485, smokePnL:94.58,
+    wfText:"5/5 ROBUST", wfRobust:5, wfAvgPF:1.336, wfAvgPnL:12.1, wfWorstPF:1.033, wfWorstPnL:2.3,
+    why:"200t holdout PF=1.258 (+45.0%, 170 trades). WF 5/5 ROBUST avg PF 1.336; worst window PF=1.033 (barely above 1.0 — very clean). READY to deploy. Sector: L1 legacy." },
+  { symbol:"ETC", sector:"Ethereum fork", status:"FAILED",
+    bars:20619, threshold:0.964, smokePF:0.790, smokeDA:49.1, smokeTrades:277, smokePnL:-63.94,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"ETHFI", sector:"Liquid restaking", status:"FAILED",
+    bars:3378, threshold:1.581, smokePF:1.332, smokeDA:50.0, smokeTrades:14, smokePnL:5.78,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"ETHW", sector:"ETH fork (POW)", status:"CANDIDATE",
+    bars:6654, threshold:0.971, smokePF:1.481, smokeDA:54.3, smokeTrades:94, smokePnL:37.11,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"EUL", sector:"DeFi lending", status:"CANDIDATE",
+    bars:6203, threshold:1.294, smokePF:1.072, smokeDA:55.0, smokeTrades:191, smokePnL:15.67,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"EWT", sector:"Energy Web", status:"CANDIDATE",
+    bars:10577, threshold:1.212, smokePF:1.299, smokeDA:57.2, smokeTrades:152, smokePnL:37.64,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"FARM", sector:"DeFi yield", status:"CANDIDATE",
+    bars:6371, threshold:1.328, smokePF:2.380, smokeDA:67.7, smokeTrades:65, smokePnL:61.83,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"FARTCOIN", sector:"Solana memecoin", status:"FAILED",
+    bars:2054, threshold:2.005, smokePF:0.978, smokeDA:47.7, smokeTrades:44, smokePnL:-1.67,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"FHE", sector:"Privacy compute", status:"FAILED",
+    bars:1690, threshold:1.528, smokePF:0.645, smokeDA:51.6, smokeTrades:126, smokePnL:-260.46,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"FIDA", sector:"Solana naming", status:"CANDIDATE",
+    bars:8193, threshold:1.277, smokePF:1.132, smokeDA:57.9, smokeTrades:107, smokePnL:19.57,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"FIS", sector:"Liquid staking", status:"CANDIDATE",
+    bars:6165, threshold:1.884, smokePF:2.625, smokeDA:58.3, smokeTrades:96, smokePnL:177.25,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"FLOKI", sector:"Memecoin", status:"CANDIDATE",
+    bars:3197, threshold:1.327, smokePF:1.050, smokeDA:55.6, smokeTrades:63, smokePnL:2.40,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"FLOW", sector:"L1 (Dapper/NFT)", status:"READY",
+    bars:10793, threshold:1.039, smokePF:1.845, smokeDA:52.2, smokeTrades:69, smokePnL:44.23,
+    wfText:"5/6 ROBUST", wfRobust:5, wfAvgPF:1.374, wfAvgPnL:null, wfWorstPF:0.995, wfWorstPnL:-0.4,
+    why:"200t holdout PF=1.680 (+79.4%, 144 trades) — best PnL of viable-8 batch. WF 5/6 ROBUST avg PF 1.374; worst W1 2023 H1 PF=0.995 (essentially breakeven). READY. Sector: L1/NFT." },
+  { symbol:"FLR", sector:"L1 (Flare)", status:"FAILED",
+    bars:6519, threshold:0.935, smokePF:0.663, smokeDA:46.1, smokeTrades:76, smokePnL:-25.38,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"FORTH", sector:"Rebase token", status:"CANDIDATE",
+    bars:6345, threshold:1.340, smokePF:1.273, smokeDA:58.1, smokeTrades:43, smokePnL:11.14,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"FTM", sector:"L1 (Fantom)", status:"FAILED",
+    bars:6199, threshold:1.016, smokePF:0.868, smokeDA:50.2, smokeTrades:201, smokePnL:-36.07,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"FWOG", sector:"Solana memecoin", status:"CANDIDATE",
+    bars:2312, threshold:2.278, smokePF:1.458, smokeDA:58.3, smokeTrades:12, smokePnL:9.96,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"FXS", sector:"DeFi stablecoin (Frax)", status:"SHELVED",
+    bars:8025, threshold:1.111, smokePF:1.676, smokeDA:51.5, smokeTrades:68, smokePnL:35.10,
+    wfText:"2/6 FRAGILE", wfRobust:2, wfAvgPF:1.110, wfAvgPnL:null, wfWorstPF:0.793, wfWorstPnL:-24.9,
+    why:"200t holdout PF=1.136 (+13.8%, 93 trades) — marginal. WF 2/6 FRAGILE avg PF 1.110; worst window -24.9%. Smoke PF 1.676 was misleading; signal unstable across market regimes." },
+  { symbol:"GALA", sector:"Gaming", status:"CANDIDATE",
+    bars:8430, threshold:1.130, smokePF:1.703, smokeDA:61.1, smokeTrades:36, smokePnL:20.46,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"GAL", sector:"Credential NFT", status:"CANDIDATE",
+    bars:5794, threshold:1.286, smokePF:7.306, smokeDA:72.6, smokeTrades:146, smokePnL:485.03,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"GARI", sector:"Social token", status:"CANDIDATE",
+    bars:7354, threshold:1.639, smokePF:1.148, smokeDA:47.6, smokeTrades:527, smokePnL:115.61,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"GFI", sector:"RWA lending", status:"FAILED",
+    bars:2806, threshold:1.109, smokePF:nan, smokeDA:nan, smokeTrades:null, smokePnL:null,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"GHST", sector:"NFT gaming (Aavegotchi)", status:"FAILED",
+    bars:8799, threshold:0.814, smokePF:1.107, smokeDA:51.2, smokeTrades:211, smokePnL:18.00,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"GIGA", sector:"Solana memecoin", status:"FAILED",
+    bars:2570, threshold:1.988, smokePF:nan, smokeDA:nan, smokeTrades:null, smokePnL:null,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"GLMR", sector:"Polkadot EVM parachain", status:"FAILED",
+    bars:8657, threshold:1.103, smokePF:0.862, smokeDA:47.9, smokeTrades:167, smokePnL:-20.26,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"GMT", sector:"Move-to-earn", status:"CANDIDATE",
+    bars:7829, threshold:1.205, smokePF:1.443, smokeDA:56.6, smokeTrades:53, smokePnL:18.26,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"GMX", sector:"Perp DEX", status:"FAILED",
+    bars:5973, threshold:1.043, smokePF:1.057, smokeDA:50.2, smokeTrades:466, smokePnL:18.97,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"GNO", sector:"Prediction market / Gnosis", status:"CANDIDATE",
+    bars:17102, threshold:0.999, smokePF:1.826, smokeDA:55.4, smokeTrades:83, smokePnL:48.78,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"GOAT", sector:"AI memecoin", status:"FAILED",
+    bars:2301, threshold:1.695, smokePF:0.757, smokeDA:50.5, smokeTrades:91, smokePnL:-25.94,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"GRIFFAIN", sector:"AI agent", status:"FAILED",
+    bars:2054, threshold:1.949, smokePF:0.897, smokeDA:44.0, smokeTrades:141, smokePnL:-20.72,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"GST", sector:"Move-to-earn", status:"CANDIDATE",
+    bars:7405, threshold:2.150, smokePF:3.428, smokeDA:73.5, smokeTrades:49, smokePnL:62.57,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"GTC", sector:"Gitcoin grants", status:"CANDIDATE",
+    bars:6586, threshold:1.400, smokePF:2.713, smokeDA:68.5, smokeTrades:73, smokePnL:93.21,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"GUN", sector:"Gaming", status:"CANDIDATE",
+    bars:1783, threshold:1.345, smokePF:2.139, smokeDA:50.0, smokeTrades:12, smokePnL:31.98,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"HDX", sector:"Hydration DeFi", status:"CANDIDATE",
+    bars:5820, threshold:1.724, smokePF:5.195, smokeDA:70.8, smokeTrades:209, smokePnL:489.17,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"HFT", sector:"Hashflow DEX", status:"FAILED",
+    bars:6485, threshold:1.268, smokePF:0.655, smokeDA:48.1, smokeTrades:54, smokePnL:-58.46,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"HNT", sector:"DePIN (Helium)", status:"CANDIDATE",
+    bars:3944, threshold:1.410, smokePF:inf, smokeDA:100.0, smokeTrades:1, smokePnL:2.21,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"HONEY", sector:"DeFi", status:"CANDIDATE",
+    bars:3272, threshold:1.155, smokePF:1.606, smokeDA:64.0, smokeTrades:25, smokePnL:47.91,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"ICP", sector:"L1 (Internet Computer)", status:"FAILED",
+    bars:8304, threshold:1.009, smokePF:0.868, smokeDA:51.2, smokeTrades:80, smokePnL:-22.31,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"ICX", sector:"L1 (ICON)", status:"CANDIDATE",
+    bars:13374, threshold:1.192, smokePF:1.131, smokeDA:52.5, smokeTrades:413, smokePnL:42.66,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"IDEX", sector:"DEX", status:"CANDIDATE",
+    bars:6661, threshold:1.441, smokePF:1.302, smokeDA:55.3, smokeTrades:152, smokePnL:62.43,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"INTR", sector:"Interlay BTC DeFi", status:"CANDIDATE",
+    bars:5515, threshold:1.618, smokePF:7.076, smokeDA:65.3, smokeTrades:453, smokePnL:1797.99,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"JASMY", sector:"IoT/data", status:"CANDIDATE",
+    bars:8145, threshold:1.226, smokePF:1.429, smokeDA:61.8, smokeTrades:34, smokePnL:12.88,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"JTO", sector:"Jito staking", status:"CANDIDATE",
+    bars:4447, threshold:1.401, smokePF:inf, smokeDA:100.0, smokeTrades:1, smokePnL:1.82,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"JUNO", sector:"Cosmos smart contract", status:"CANDIDATE",
+    bars:7294, threshold:1.504, smokePF:1.763, smokeDA:57.1, smokeTrades:163, smokePnL:173.33,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"JUP", sector:"Solana DEX aggregator", status:"CANDIDATE",
+    bars:4201, threshold:1.366, smokePF:1.503, smokeDA:55.9, smokeTrades:118, smokePnL:44.00,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"KAR", sector:"Karura DeFi", status:"CANDIDATE",
+    bars:8664, threshold:1.587, smokePF:2.250, smokeDA:58.7, smokeTrades:293, smokePnL:245.18,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"KAS", sector:"DAG L1 (Kaspa)", status:"FAILED",
+    bars:2444, threshold:1.167, smokePF:1.067, smokeDA:50.3, smokeTrades:159, smokePnL:8.77,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"KEEP", sector:"Privacy (tBTC)", status:"CANDIDATE",
+    bars:9559, threshold:1.257, smokePF:4.364, smokeDA:68.1, smokeTrades:251, smokePnL:544.16,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"KERNEL", sector:"Restaking", status:"CANDIDATE",
+    bars:1569, threshold:1.618, smokePF:inf, smokeDA:100.0, smokeTrades:1, smokePnL:0.78,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"KEY", sector:"Identity", status:"CANDIDATE",
+    bars:7492, threshold:1.343, smokePF:1.527, smokeDA:59.0, smokeTrades:105, smokePnL:144.17,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"KILT", sector:"Polkadot identity", status:"CANDIDATE",
+    bars:7609, threshold:1.419, smokePF:2.277, smokeDA:55.6, smokeTrades:259, smokePnL:203.19,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"KINT", sector:"Kintsugi BTC", status:"CANDIDATE",
+    bars:7447, threshold:1.889, smokePF:2.118, smokeDA:64.3, smokeTrades:168, smokePnL:240.95,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"KIN", sector:"Social crypto", status:"CANDIDATE",
+    bars:8228, threshold:1.318, smokePF:2.747, smokeDA:67.0, smokeTrades:512, smokePnL:1031.62,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"KMNO", sector:"Kamino DeFi", status:"FAILED",
+    bars:2901, threshold:1.495, smokePF:nan, smokeDA:nan, smokeTrades:null, smokePnL:null,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"KNC", sector:"DEX aggregator (Kyber)", status:"READY",
+    bars:11515, threshold:1.218, smokePF:2.576, smokeDA:56.2, smokeTrades:144, smokePnL:140.19,
+    wfText:"6/6 ROBUST", wfRobust:6, wfAvgPF:2.402, wfAvgPnL:null, wfWorstPF:1.070, wfWorstPnL:3.1,
+    why:"200t holdout PF=1.334 (+50.4%, 166 trades). WF 6/6 ROBUST avg PF 2.402 — BEST WF result in entire program. Worst window PF=1.070 still profitable. Sector: DeFi DEX. READY." },
+  { symbol:"KP3R", sector:"Job market DeFi", status:"CANDIDATE",
+    bars:7792, threshold:1.126, smokePF:2.891, smokeDA:64.6, smokeTrades:206, smokePnL:309.79,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"KSM", sector:"Polkadot canary chain", status:"CANDIDATE",
+    bars:11575, threshold:1.138, smokePF:1.046, smokeDA:57.1, smokeTrades:77, smokePnL:3.88,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"L3", sector:"L3 gaming infra", status:"CANDIDATE",
+    bars:2894, threshold:1.816, smokePF:1.811, smokeDA:56.9, smokeTrades:65, smokePnL:135.42,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"LCX", sector:"Exchange/RWA", status:"CANDIDATE",
+    bars:7723, threshold:1.433, smokePF:2.728, smokeDA:63.0, smokeTrades:46, smokePnL:57.11,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"LDO", sector:"Lido liquid staking", status:"FAILED",
+    bars:8009, threshold:1.251, smokePF:0.702, smokeDA:46.7, smokeTrades:120, smokePnL:-43.62,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"LMWR", sector:"Limewire media", status:"CANDIDATE",
+    bars:5632, threshold:1.158, smokePF:2.023, smokeDA:53.1, smokeTrades:81, smokePnL:76.69,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"LPT", sector:"Video transcoding", status:"CANDIDATE",
+    bars:9822, threshold:1.307, smokePF:1.595, smokeDA:60.5, smokeTrades:81, smokePnL:55.38,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"LRC", sector:"L2 DEX (Loopring)", status:"CANDIDATE",
+    bars:9624, threshold:1.076, smokePF:1.306, smokeDA:56.3, smokeTrades:119, smokePnL:30.17,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"LSK", sector:"L2 app chain", status:"FAILED",
+    bars:12245, threshold:1.087, smokePF:0.848, smokeDA:48.6, smokeTrades:138, smokePnL:-38.11,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"LUNA2", sector:"Terra 2.0 (post-crash)", status:"CANDIDATE",
+    bars:7322, threshold:0.949, smokePF:1.690, smokeDA:66.2, smokeTrades:71, smokePnL:41.06,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"LUNA", sector:"Terra Classic", status:"CANDIDATE",
+    bars:8856, threshold:1.003, smokePF:1.358, smokeDA:51.4, smokeTrades:142, smokePnL:66.98,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"MASK", sector:"Social layer Web3", status:"FAILED",
+    bars:7847, threshold:1.170, smokePF:1.171, smokeDA:44.8, smokeTrades:58, smokePnL:9.91,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"MC", sector:"GameFi", status:"CANDIDATE",
+    bars:5943, threshold:1.615, smokePF:3.170, smokeDA:62.1, smokeTrades:261, smokePnL:885.59,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"MEME", sector:"Memecoin", status:"FAILED",
+    bars:2919, threshold:1.438, smokePF:0.999, smokeDA:50.4, smokeTrades:125, smokePnL:-0.10,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"MEW", sector:"Solana memecoin (cat)", status:"CANDIDATE",
+    bars:2683, threshold:1.433, smokePF:inf, smokeDA:100.0, smokeTrades:1, smokePnL:0.39,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"MINA", sector:"L1 (zero-knowledge)", status:"FAILED",
+    bars:10040, threshold:1.146, smokePF:0.909, smokeDA:43.5, smokeTrades:138, smokePnL:-19.80,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"MIR", sector:"Synthetic stocks", status:"CANDIDATE",
+    bars:9345, threshold:1.449, smokePF:1.701, smokeDA:63.3, smokeTrades:229, smokePnL:225.67,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"MLN", sector:"Enzyme finance", status:"CANDIDATE",
+    bars:12791, threshold:1.041, smokePF:1.141, smokeDA:57.1, smokeTrades:371, smokePnL:65.58,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"MNGO", sector:"Solana DeFi", status:"CANDIDATE",
+    bars:7519, threshold:1.471, smokePF:7.260, smokeDA:70.7, smokeTrades:140, smokePnL:679.73,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"MNT", sector:"Mantle L2", status:"CANDIDATE",
+    bars:3219, threshold:0.915, smokePF:1.015, smokeDA:56.9, smokeTrades:72, smokePnL:1.64,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"MOG", sector:"Ethereum memecoin", status:"FAILED",
+    bars:2871, threshold:1.849, smokePF:0.921, smokeDA:54.5, smokeTrades:11, smokePnL:-1.30,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"MOODENG", sector:"Solana memecoin", status:"FAILED",
+    bars:2258, threshold:1.667, smokePF:0.313, smokeDA:25.0, smokeTrades:4, smokePnL:-13.45,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"MOON", sector:"Reddit community", status:"CANDIDATE",
+    bars:5185, threshold:1.347, smokePF:2.725, smokeDA:69.8, smokeTrades:106, smokePnL:224.03,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"MORPHO", sector:"DeFi lending optimizer", status:"CANDIDATE",
+    bars:2433, threshold:1.379, smokePF:3.772, smokeDA:85.7, smokeTrades:7, smokePnL:8.85,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"MOVR", sector:"Moonriver parachain", status:"CANDIDATE",
+    bars:9469, threshold:1.216, smokePF:1.509, smokeDA:63.2, smokeTrades:133, smokePnL:52.79,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"MULTI", sector:"Multichain bridge", status:"CANDIDATE",
+    bars:7543, threshold:1.346, smokePF:1.743, smokeDA:64.1, smokeTrades:39, smokePnL:44.56,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"MV", sector:"GameFi metaverse", status:"CANDIDATE",
+    bars:7060, threshold:1.220, smokePF:3.521, smokeDA:68.0, smokeTrades:225, smokePnL:363.17,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"MXC", sector:"IoT DePIN", status:"CANDIDATE",
+    bars:7500, threshold:1.159, smokePF:2.667, smokeDA:64.2, smokeTrades:148, smokePnL:438.25,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"NANO", sector:"Feeless payments", status:"CANDIDATE",
+    bars:13393, threshold:1.086, smokePF:1.229, smokeDA:52.0, smokeTrades:225, smokePnL:69.02,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"NEIRO", sector:"Solana memecoin", status:"FAILED",
+    bars:2339, threshold:1.611, smokePF:null, smokeDA:null, smokeTrades:2, smokePnL:-6.09,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"NMR", sector:"Numerai data science", status:"CANDIDATE",
+    bars:6720, threshold:1.382, smokePF:1.247, smokeDA:47.4, smokeTrades:135, smokePnL:50.55,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"NODL", sector:"Nodle IoT DePIN", status:"CANDIDATE",
+    bars:6344, threshold:1.278, smokePF:3.645, smokeDA:70.5, smokeTrades:579, smokePnL:1846.12,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"NOS", sector:"DeFi", status:"CANDIDATE",
+    bars:3447, threshold:1.304, smokePF:1.592, smokeDA:46.0, smokeTrades:161, smokePnL:131.17,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"NYM", sector:"Privacy mixnet", status:"CANDIDATE",
+    bars:7450, threshold:0.798, smokePF:2.507, smokeDA:58.1, smokeTrades:74, smokePnL:72.61,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"OCEAN", sector:"AI data marketplace", status:"CANDIDATE",
+    bars:10573, threshold:1.242, smokePF:1.070, smokeDA:53.8, smokeTrades:197, smokePnL:16.38,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"OGN", sector:"E-commerce DeFi", status:"FAILED",
+    bars:9249, threshold:1.284, smokePF:0.967, smokeDA:51.3, smokeTrades:472, smokePnL:-13.65,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"OMG", sector:"L2 legacy (OMG Network)", status:"CANDIDATE",
+    bars:13246, threshold:1.206, smokePF:1.332, smokeDA:57.7, smokeTrades:104, smokePnL:52.51,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"ONDO", sector:"RWA tokenization", status:"FAILED",
+    bars:3775, threshold:1.228, smokePF:0.728, smokeDA:50.0, smokeTrades:6, smokePnL:-1.17,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"ORCA", sector:"Solana DEX", status:"CANDIDATE",
+    bars:6798, threshold:1.720, smokePF:1.014, smokeDA:53.8, smokeTrades:26, smokePnL:0.49,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"OSMO", sector:"Cosmos DEX", status:"FAILED",
+    bars:3267, threshold:1.048, smokePF:0.329, smokeDA:42.9, smokeTrades:7, smokePnL:-8.19,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"OXT", sector:"Orchid VPN", status:"FAILED",
+    bars:12099, threshold:1.080, smokePF:0.845, smokeDA:52.7, smokeTrades:131, smokePnL:-20.49,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"OXY", sector:"Solana lending", status:"CANDIDATE",
+    bars:7621, threshold:1.657, smokePF:9.218, smokeDA:80.6, smokeTrades:108, smokePnL:468.54,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"PENGU", sector:"Pudgy Penguins NFT", status:"FAILED",
+    bars:2024, threshold:1.626, smokePF:nan, smokeDA:nan, smokeTrades:null, smokePnL:null,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"PEPE", sector:"Ethereum memecoin", status:"SHELVED",
+    bars:5759, threshold:1.372, smokePF:1.562, smokeDA:57.7, smokeTrades:104, smokePnL:36.46,
+    wfText:"WF error", wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"200t holdout PF=0.811 (-11.3%, 61 trades). WF errored (ValueError: no finite returns) — 5,759 bars too shallow for 6-fold 200t WF. Lesson: need 8K+ bars minimum." },
+  { symbol:"PERP", sector:"Perp DEX", status:"FAILED",
+    bars:8719, threshold:1.381, smokePF:0.962, smokeDA:46.6, smokeTrades:371, smokePnL:-19.35,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"PHA", sector:"Privacy compute (Phala)", status:"CANDIDATE",
+    bars:9151, threshold:1.125, smokePF:2.559, smokeDA:70.2, smokeTrades:47, smokePnL:55.42,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"PNUT", sector:"Squirrel memecoin", status:"FAILED",
+    bars:2270, threshold:1.628, smokePF:1.578, smokeDA:50.0, smokeTrades:4, smokePnL:1.24,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"POLIS", sector:"Gaming DAO", status:"CANDIDATE",
+    bars:8210, threshold:1.703, smokePF:1.455, smokeDA:53.1, smokeTrades:143, smokePnL:85.22,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"POLS", sector:"Launchpad", status:"CANDIDATE",
+    bars:6034, threshold:1.421, smokePF:2.799, smokeDA:59.9, smokeTrades:294, smokePnL:341.53,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"POND", sector:"Marlin protocol", status:"CANDIDATE",
+    bars:6654, threshold:1.435, smokePF:1.897, smokeDA:67.1, smokeTrades:70, smokePnL:59.05,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"PONKE", sector:"Solana memecoin", status:"FAILED",
+    bars:2639, threshold:1.621, smokePF:nan, smokeDA:nan, smokeTrades:null, smokePnL:null,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"POPCAT", sector:"Solana memecoin", status:"CANDIDATE",
+    bars:2810, threshold:1.928, smokePF:inf, smokeDA:100.0, smokeTrades:4, smokePnL:6.49,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"POWR", sector:"Energy Web tokenized", status:"CANDIDATE",
+    bars:7005, threshold:1.224, smokePF:1.710, smokeDA:58.2, smokeTrades:208, smokePnL:91.74,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"PRCL", sector:"Parcl RWA", status:"CANDIDATE",
+    bars:2935, threshold:2.071, smokePF:1.584, smokeDA:48.5, smokeTrades:169, smokePnL:104.00,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"PRIME", sector:"Parallel gaming", status:"CANDIDATE",
+    bars:3028, threshold:1.469, smokePF:inf, smokeDA:100.0, smokeTrades:3, smokePnL:10.27,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"PROMPT", sector:"AI prompt NFT", status:"CANDIDATE",
+    bars:1726, threshold:1.573, smokePF:2.471, smokeDA:66.7, smokeTrades:3, smokePnL:1.36,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"PSTAKE", sector:"Liquid staking", status:"CANDIDATE",
+    bars:5680, threshold:2.752, smokePF:3.017, smokeDA:63.8, smokeTrades:224, smokePnL:745.06,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"PUFFER", sector:"Restaking", status:"FAILED",
+    bars:2650, threshold:1.369, smokePF:0.720, smokeDA:46.7, smokeTrades:15, smokePnL:-9.40,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"PYTH", sector:"Oracle (Solana)", status:"FAILED",
+    bars:4542, threshold:1.349, smokePF:0.106, smokeDA:40.0, smokeTrades:5, smokePnL:-8.26,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"QNT", sector:"Enterprise blockchain", status:"FAILED",
+    bars:8233, threshold:0.877, smokePF:0.933, smokeDA:53.7, smokeTrades:82, smokePnL:-5.02,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"QTUM", sector:"Smart contract L1", status:"CANDIDATE",
+    bars:15632, threshold:1.072, smokePF:1.499, smokeDA:57.6, smokeTrades:66, smokePnL:45.62,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"RAD", sector:"Radicle code collab", status:"CANDIDATE",
+    bars:6856, threshold:1.195, smokePF:1.342, smokeDA:48.0, smokeTrades:256, smokePnL:49.85,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"RARE", sector:"NFT marketplace", status:"CANDIDATE",
+    bars:7481, threshold:1.417, smokePF:1.117, smokeDA:57.5, smokeTrades:73, smokePnL:9.33,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"RARI", sector:"NFT/DeFi", status:"CANDIDATE",
+    bars:9841, threshold:1.366, smokePF:1.584, smokeDA:66.7, smokeTrades:84, smokePnL:97.38,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"RAY", sector:"Raydium Solana DEX", status:"FAILED",
+    bars:8569, threshold:1.531, smokePF:0.969, smokeDA:58.3, smokeTrades:36, smokePnL:-1.60,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"RBC", sector:"Rubic cross-chain", status:"CANDIDATE",
+    bars:7795, threshold:1.961, smokePF:7.746, smokeDA:75.4, smokeTrades:57, smokePnL:155.34,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"REN", sector:"BTC bridge", status:"CANDIDATE",
+    bars:9935, threshold:1.323, smokePF:1.175, smokeDA:46.5, smokeTrades:155, smokePnL:42.74,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"REP", sector:"Augur prediction", status:"CANDIDATE",
+    bars:16814, threshold:1.276, smokePF:4.866, smokeDA:68.7, smokeTrades:434, smokePnL:1479.04,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"REPV2", sector:"Augur v2", status:"CANDIDATE",
+    bars:11305, threshold:1.275, smokePF:1.107, smokeDA:61.1, smokeTrades:167, smokePnL:48.08,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"REQ", sector:"Payments/invoicing", status:"FAILED",
+    bars:4938, threshold:1.224, smokePF:1.139, smokeDA:46.5, smokeTrades:99, smokePnL:5.24,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"REZ", sector:"Renzo restaking", status:"FAILED",
+    bars:3076, threshold:1.667, smokePF:nan, smokeDA:nan, smokeTrades:null, smokePnL:null,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"RLC", sector:"iExec cloud compute", status:"FAILED",
+    bars:7332, threshold:1.248, smokePF:0.965, smokeDA:49.1, smokeTrades:112, smokePnL:-4.24,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"ROOK", sector:"DEX MEV", status:"CANDIDATE",
+    bars:4364, threshold:2.878, smokePF:9.697, smokeDA:73.0, smokeTrades:148, smokePnL:647.89,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"RPL", sector:"Rocket Pool staking", status:"CANDIDATE",
+    bars:6958, threshold:1.083, smokePF:1.296, smokeDA:53.8, smokeTrades:52, smokePnL:18.43,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"RSR", sector:"Reserve Rights", status:"CANDIDATE",
+    bars:2401, threshold:1.346, smokePF:1.064, smokeDA:53.2, smokeTrades:109, smokePnL:6.18,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"RUNE", sector:"THORchain DEX", status:"FAILED",
+    bars:8009, threshold:1.071, smokePF:0.441, smokeDA:30.8, smokeTrades:13, smokePnL:-13.56,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"SAFE", sector:"Multisig wallet", status:"FAILED",
+    bars:3187, threshold:1.285, smokePF:2.275, smokeDA:50.0, smokeTrades:12, smokePnL:17.18,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"SAGA", sector:"L1 chainlets", status:"CANDIDATE",
+    bars:3188, threshold:1.551, smokePF:1.990, smokeDA:61.1, smokeTrades:54, smokePnL:58.20,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"SAMO", sector:"Solana dog memecoin", status:"CANDIDATE",
+    bars:7750, threshold:1.554, smokePF:1.960, smokeDA:63.4, smokeTrades:112, smokePnL:116.35,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"SBR", sector:"Solana stablecoin AMM", status:"CANDIDATE",
+    bars:8466, threshold:1.695, smokePF:1.275, smokeDA:59.4, smokeTrades:101, smokePnL:38.25,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"SCRT", sector:"Privacy (Secret Network)", status:"CANDIDATE",
+    bars:8220, threshold:1.012, smokePF:1.199, smokeDA:48.6, smokeTrades:422, smokePnL:82.04,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"SC", sector:"Decentralized storage (Sia)", status:"CANDIDATE",
+    bars:13521, threshold:1.067, smokePF:1.309, smokeDA:46.2, smokeTrades:93, smokePnL:21.94,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"SDN", sector:"Shiden parachain", status:"CANDIDATE",
+    bars:7985, threshold:1.538, smokePF:1.934, smokeDA:57.9, smokeTrades:140, smokePnL:161.20,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"SGB", sector:"Songbird (Flare canary)", status:"CANDIDATE",
+    bars:8442, threshold:1.197, smokePF:1.399, smokeDA:53.5, smokeTrades:144, smokePnL:50.77,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"SKY", sector:"MakerDAO/Sky rebrand", status:"CANDIDATE",
+    bars:2710, threshold:1.391, smokePF:3.092, smokeDA:66.7, smokeTrades:12, smokePnL:11.74,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"SPELL", sector:"Abracadabra DeFi", status:"CANDIDATE",
+    bars:7994, threshold:1.140, smokePF:19.175, smokeDA:66.7, smokeTrades:6, smokePnL:40.73,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"SPX", sector:"SPX6900 memecoin", status:"FAILED",
+    bars:2312, threshold:2.069, smokePF:nan, smokeDA:nan, smokeTrades:null, smokePnL:null,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"SRM", sector:"Serum DEX", status:"FAILED",
+    bars:9786, threshold:1.614, smokePF:0.832, smokeDA:56.1, smokeTrades:189, smokePnL:-80.51,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"STEP", sector:"Solana analytics", status:"CANDIDATE",
+    bars:6510, threshold:2.415, smokePF:5.357, smokeDA:66.9, smokeTrades:320, smokePnL:1154.27,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"STG", sector:"Stargate bridge", status:"CANDIDATE",
+    bars:6445, threshold:1.061, smokePF:1.146, smokeDA:51.5, smokeTrades:262, smokePnL:22.46,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"STORJ", sector:"Decentralized storage", status:"CANDIDATE",
+    bars:11816, threshold:1.264, smokePF:1.278, smokeDA:50.0, smokeTrades:262, smokePnL:64.36,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"STRD", sector:"Stride liquid staking", status:"CANDIDATE",
+    bars:3038, threshold:1.105, smokePF:1.219, smokeDA:54.6, smokeTrades:238, smokePnL:124.92,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"STRK", sector:"Starknet L2", status:"CANDIDATE",
+    bars:4081, threshold:1.310, smokePF:1.062, smokeDA:52.9, smokeTrades:210, smokePnL:15.91,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"SUN", sector:"Tron DeFi", status:"CANDIDATE",
+    bars:1617, threshold:0.881, smokePF:2.980, smokeDA:63.5, smokeTrades:85, smokePnL:39.17,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"SUPER", sector:"SuperFarm gaming/NFT", status:"CANDIDATE",
+    bars:7487, threshold:1.513, smokePF:2.098, smokeDA:51.0, smokeTrades:49, smokePnL:60.23,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"SUSHI", sector:"DEX (Sushiswap)", status:"CANDIDATE",
+    bars:10037, threshold:1.183, smokePF:1.620, smokeDA:61.1, smokeTrades:54, smokePnL:24.32,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"SWELL", sector:"Liquid restaking", status:"FAILED",
+    bars:2495, threshold:1.463, smokePF:2.909, smokeDA:33.3, smokeTrades:3, smokePnL:1.36,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"SYN", sector:"Synapse bridge", status:"FAILED",
+    bars:7038, threshold:1.470, smokePF:0.906, smokeDA:53.5, smokeTrades:43, smokePnL:-5.01,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"SYRUP", sector:"Maple DeFi lending", status:"FAILED",
+    bars:2477, threshold:1.459, smokePF:0.001, smokeDA:50.0, smokeTrades:2, smokePnL:-3.93,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"TAO", sector:"Bittensor AI", status:"FAILED",
+    bars:3294, threshold:1.329, smokePF:0.732, smokeDA:42.1, smokeTrades:19, smokePnL:-6.47,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"TEER", sector:"Integritee privacy", status:"CANDIDATE",
+    bars:6008, threshold:1.541, smokePF:2.016, smokeDA:48.3, smokeTrades:230, smokePnL:544.94,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"TITCOIN", sector:"Adult content token", status:"FAILED",
+    bars:1768, threshold:2.326, smokePF:nan, smokeDA:nan, smokeTrades:null, smokePnL:null,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"TLM", sector:"Alien Worlds gaming", status:"CANDIDATE",
+    bars:7143, threshold:1.206, smokePF:1.630, smokeDA:59.7, smokeTrades:62, smokePnL:36.02,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"TNSR", sector:"Tensor NFT marketplace", status:"FAILED",
+    bars:3378, threshold:1.468, smokePF:0.432, smokeDA:66.7, smokeTrades:18, smokePnL:-136.26,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"TOKE", sector:"Tokemak DeFi", status:"CANDIDATE",
+    bars:6714, threshold:1.724, smokePF:1.835, smokeDA:49.2, smokeTrades:183, smokePnL:158.84,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"TON", sector:"TON blockchain", status:"CANDIDATE",
+    bars:2677, threshold:0.736, smokePF:1.691, smokeDA:64.3, smokeTrades:14, smokePnL:6.23,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"TRAC", sector:"OriginTrail data", status:"CANDIDATE",
+    bars:3287, threshold:1.142, smokePF:1.693, smokeDA:56.0, smokeTrades:75, smokePnL:83.53,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"TREMP", sector:"Political memecoin", status:"CANDIDATE",
+    bars:3289, threshold:2.095, smokePF:1.882, smokeDA:58.9, smokeTrades:141, smokePnL:132.13,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"TRUMP", sector:"Political memecoin", status:"FAILED",
+    bars:2083, threshold:0.867, smokePF:2.029, smokeDA:45.5, smokeTrades:22, smokePnL:10.44,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"TRU", sector:"TrueFi lending", status:"FAILED",
+    bars:6806, threshold:1.440, smokePF:0.978, smokeDA:51.9, smokeTrades:212, smokePnL:-4.63,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"TRX", sector:"TRON L1", status:"FAILED",
+    bars:12753, threshold:0.564, smokePF:0.852, smokeDA:53.3, smokeTrades:1055, smokePnL:-61.54,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"TURBO", sector:"Ethereum memecoin", status:"FAILED",
+    bars:3031, threshold:1.516, smokePF:0.339, smokeDA:50.0, smokeTrades:12, smokePnL:-28.60,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"T", sector:"Threshold Network (tBTC)", status:"CANDIDATE",
+    bars:6853, threshold:1.132, smokePF:1.167, smokeDA:53.4, smokeTrades:393, smokePnL:40.99,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"TVK", sector:"Terra Virtua gaming", status:"CANDIDATE",
+    bars:6552, threshold:1.745, smokePF:2.746, smokeDA:67.9, smokeTrades:224, smokePnL:315.22,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"UMA", sector:"Optimistic oracle", status:"CANDIDATE",
+    bars:7285, threshold:1.265, smokePF:1.142, smokeDA:57.5, smokeTrades:87, smokePnL:20.29,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"UNFI", sector:"DeFi aggregator", status:"CANDIDATE",
+    bars:6745, threshold:1.416, smokePF:1.189, smokeDA:53.1, smokeTrades:81, smokePnL:50.15,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"WAVES", sector:"L1 (Waves)", status:"CANDIDATE",
+    bars:9924, threshold:1.235, smokePF:2.350, smokeDA:61.4, smokeTrades:70, smokePnL:86.07,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"WAXL", sector:"WAX gaming blockchain", status:"FAILED",
+    bars:6540, threshold:1.003, smokePF:0.758, smokeDA:46.2, smokeTrades:221, smokePnL:-59.03,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"WCT", sector:"WalletConnect", status:"FAILED",
+    bars:1670, threshold:1.210, smokePF:1.160, smokeDA:49.3, smokeTrades:67, smokePnL:8.02,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"WEN", sector:"Solana JLP memecoin", status:"FAILED",
+    bars:3188, threshold:1.975, smokePF:0.608, smokeDA:41.9, smokeTrades:43, smokePnL:-41.39,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"WIF", sector:"Solana dog memecoin", status:"FAILED",
+    bars:4195, threshold:1.715, smokePF:0.257, smokeDA:54.5, smokeTrades:11, smokePnL:-27.39,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"WIN", sector:"WinkLink oracle", status:"FAILED",
+    bars:1643, threshold:1.139, smokePF:0.912, smokeDA:55.6, smokeTrades:99, smokePnL:-10.75,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"WOO", sector:"Exchange/CEX-DeFi", status:"CANDIDATE",
+    bars:7823, threshold:1.477, smokePF:1.005, smokeDA:55.0, smokeTrades:60, smokePnL:0.35,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"W", sector:"Wormhole bridge", status:"FAILED",
+    bars:3824, threshold:1.440, smokePF:0.737, smokeDA:46.5, smokeTrades:99, smokePnL:-30.79,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"XCN", sector:"Chain (enterprise)", status:"CANDIDATE",
+    bars:7286, threshold:1.212, smokePF:7.142, smokeDA:75.0, smokeTrades:12, smokePnL:23.93,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"XLM", sector:"L1 (Stellar)", status:"FAILED",
+    bars:18346, threshold:0.937, smokePF:0.748, smokeDA:50.5, smokeTrades:202, smokePnL:-93.99,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"XMR", sector:"Privacy (Monero)", status:"FAILED",
+    bars:19654, threshold:0.925, smokePF:nan, smokeDA:nan, smokeTrades:null, smokePnL:null,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"XRPRL", sector:"XRP Ledger AMM", status:"CANDIDATE",
+    bars:1697, threshold:0.864, smokePF:5.456, smokeDA:66.7, smokeTrades:6, smokePnL:4.36,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"XRT", sector:"Robonomics IoT", status:"CANDIDATE",
+    bars:6735, threshold:2.358, smokePF:7.310, smokeDA:80.2, smokeTrades:131, smokePnL:470.96,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"YFI", sector:"DeFi yield vault", status:"CANDIDATE",
+    bars:11227, threshold:1.014, smokePF:2.002, smokeDA:52.6, smokeTrades:57, smokePnL:29.88,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"YGG", sector:"Gaming guild DAO", status:"FAILED",
+    bars:7346, threshold:1.587, smokePF:0.774, smokeDA:49.6, smokeTrades:125, smokePnL:-38.61,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"ZETA", sector:"ZetaChain omnichain", status:"FAILED",
+    bars:3316, threshold:1.465, smokePF:0.399, smokeDA:33.3, smokeTrades:6, smokePnL:-5.13,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"ZEUS", sector:"Zeus Network", status:"CANDIDATE",
+    bars:3452, threshold:1.849, smokePF:inf, smokeDA:100.0, smokeTrades:1, smokePnL:4.06,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+  { symbol:"ZK", sector:"ZKsync L2", status:"FAILED",
+    bars:3024, threshold:1.336, smokePF:nan, smokeDA:nan, smokeTrades:null, smokePnL:null,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"ZRO", sector:"LayerZero bridge", status:"FAILED",
+    bars:3294, threshold:1.353, smokePF:0.316, smokeDA:28.6, smokeTrades:7, smokePnL:-13.07,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"No signal" },
+  { symbol:"ZRX", sector:"0x DEX protocol", status:"CANDIDATE",
+    bars:9989, threshold:1.117, smokePF:1.261, smokeDA:54.7, smokeTrades:75, smokePnL:11.92,
+    wfText:null, wfRobust:null, wfAvgPF:null, wfAvgPnL:null, wfWorstPF:null, wfWorstPnL:null,
+    why:"Signal — WF candidate" },
+// END_COINS_ARRAY
+];
+
+const TRADES = [
+  { num:1,  asset:"BTC", date:"2026-04-02 04:00", dir:"LONG",  predicted:0.17,  mae:-0.96, mfe:1.63, ttp:1,  overshoot:9.8 },
+  { num:2,  asset:"DOT", date:"2026-04-13 20:00", dir:"SHORT", predicted:-1.13, mae:-6.93, mfe:2.50, ttp:21, overshoot:2.2 },
+  { num:3,  asset:"ETH", date:"2026-04-14 04:00", dir:"LONG",  predicted:0.70,  mae:-2.56, mfe:2.22, ttp:3,  overshoot:3.2 },
+  { num:4,  asset:"DOT", date:"2026-04-16 08:00", dir:"LONG",  predicted:0.98,  mae:-0.60, mfe:8.02, ttp:1,  overshoot:8.2 },
+  { num:5,  asset:"DOT", date:"2026-04-17 00:00", dir:"LONG",  predicted:1.03,  mae:-2.61, mfe:2.63, ttp:13, overshoot:2.5 },
+  { num:6,  asset:"DOT", date:"2026-04-19 00:00", dir:"SHORT", predicted:-1.14, mae:-1.41, mfe:3.01, ttp:6,  overshoot:2.6 },
+  { num:7,  asset:"POL", date:"2026-04-19 00:00", dir:"LONG",  predicted:1.01,  mae:-2.81, mfe:1.20, ttp:12, overshoot:1.2 },
+  { num:8,  asset:"POL", date:"2026-04-19 20:00", dir:"LONG",  predicted:0.95,  mae:-2.60, mfe:6.55, ttp:13, overshoot:6.9 },
+  { num:9,  asset:"BTC", date:"2026-04-20 00:00", dir:"LONG",  predicted:0.18,  mae:-0.23, mfe:3.06, ttp:1,  overshoot:17.3 },
+  { num:10, asset:"POL", date:"2026-04-20 04:00", dir:"LONG",  predicted:1.23,  mae:-1.14, mfe:6.59, ttp:5,  overshoot:5.4 },
+  { num:11, asset:"POL", date:"2026-04-20 16:00", dir:"SHORT", predicted:-1.17, mae:-1.76, mfe:2.62, ttp:7,  overshoot:2.2 },
+  { num:12, asset:"POL", date:"2026-04-21 00:00", dir:"LONG",  predicted:1.26,  mae:-1.33, mfe:1.90, ttp:10, overshoot:1.5 },
+  { num:13, asset:"POL", date:"2026-04-21 04:00", dir:"LONG",  predicted:1.10,  mae:-0.04, mfe:3.28, ttp:4,  overshoot:3.0 },
+  { num:14, asset:"POL", date:"2026-04-21 08:00", dir:"LONG",  predicted:1.11,  mae:-0.98, mfe:2.19, ttp:7,  overshoot:2.0 },
+  { num:15, asset:"BTC", date:"2026-04-21 20:00", dir:"LONG",  predicted:0.12,  mae:-0.54, mfe:4.95, ttp:3,  overshoot:40.6 },
+  { num:16, asset:"POL", date:"2026-04-22 00:00", dir:"LONG",  predicted:1.09,  mae:-0.72, mfe:1.55, ttp:3,  overshoot:1.4 },
+  { num:17, asset:"POL", date:"2026-04-23 12:00", dir:"LONG",  predicted:1.06,  mae:-1.16, mfe:2.86, ttp:2,  overshoot:2.7 },
+  { num:18, asset:"POL", date:"2026-04-24 08:00", dir:"LONG",  predicted:1.30,  mae:-4.30, mfe:1.51, ttp:6,  overshoot:1.2 },
+  { num:19, asset:"POL", date:"2026-04-29 04:00", dir:"LONG",  predicted:1.20,  mae:-4.19, mfe:2.47, ttp:13, overshoot:2.0 },
+  { num:20, asset:"POL", date:"2026-04-30 08:00", dir:"LONG",  predicted:0.97,  mae:-0.29, mfe:2.89, ttp:2,  overshoot:3.0 },
+  { num:21, asset:"POL", date:"2026-04-30 12:00", dir:"LONG",  predicted:1.25,  mae:-2.04, mfe:1.54, ttp:6,  overshoot:1.2 },
+  { num:22, asset:"POL", date:"2026-05-01 04:00", dir:"LONG",  predicted:0.96,  mae:-1.11, mfe:3.19, ttp:17, overshoot:3.3 }
+];
+
+const STRATEGIES = [
+  { name:"TP at predicted (Scenario B)", result:7422, pct:642.2, notes:"Always wins, leaves overshoots on the table." },
+  { name:"50/50 Scale-Out (legacy)", result:8840, pct:784.0, notes:"Safe, risk-managed, 2 BE stops, zero losses on 19 non-BTC trades." },
+  { name:"4hr candle close (Scenario A)", result:6532, pct:553.2, notes:"5 losing trades (3 BTC + 2 POL)." },
+  { name:"DCA -1% + TP at predicted", result:13133, pct:1213.3, notes:"14/19 dips triggered." },
+  { name:"DCA -2% + TP at predicted (Half B)", result:14155, pct:1315.5, notes:"8/19 dips triggered. DEPLOYED HALF.", deployed:true },
+  { name:"DCA -2.5% + TP at predicted", result:15010, pct:1401.0, notes:"7/19 dips triggered." },
+  { name:"Ride overshoots (Scenario C)", result:19680, pct:1868.0, notes:"Best without DCA." },
+  { name:"DCA -1.5% + ride overshoots", result:33764, pct:3276.4, notes:"Strong combo." },
+  { name:"DCA -2% + ride overshoots (Half A)", result:37182, pct:3618.2, notes:"DEPLOYED HALF — peak return.", deployed:true },
+  { name:"50/50 Split (Half A + Half B) — DEPLOYED", result:25000, pct:2400, notes:"Mid-point of the two halves. Live on BYDFi (when bot ships).", deployed:true, isCombined:true },
+  { name:"Perfect MFE exit (impossible)", result:141435, pct:14043.5, notes:"Theoretical ceiling.", theoretical:true }
+];
+
+const TIMELINE = [
+  "Full XGBoost 1hr training (7 exp x 200 trials) — all unprofitable",
+  "Strategic pivot to 4-hour horizon",
+  "4hr pipeline conversion + smoke test (PF 1.19 with 10 trials)",
+  "Full XGBoost 4hr training (PF 1.303, +9.4% PnL)",
+  "Two-stage fix + LSTM + Transformer (9 models total)",
+  "predict.py created, Kraken API integrated (not Binance — VPS is US, Binance geo-blocks)",
+  "Deployed BTC to Hostinger VPS — first prediction 2026-03-29T04:00:00Z",
+  "Backfill + enrichment pipeline added",
+  "Walk-forward validation BTC (20 trials) — FRAGILE, regime-dependent",
+  "Multi-asset exploration — LTC (no signal), AVAX (no signal), SOL (PF 1.22), ETH smoke (PF 1.797 at 10 trials)",
+  "ETH full 200-trial training — 5/7 experiments profitable, best PF 1.14",
+  "ETH walk-forward (20 trials) — ROBUST, 6/6 windows profitable, avg PF 1.775",
+  "ETH deployment package prepared, model files copied to CryptoInnovateLabs",
+  "ETH Supabase tables created (eth_predictions, eth_candles_1hr) with RLS",
+  "ETH deployed to VPS — all 3 dry-runs exit 0, cron active (2026-04-12)",
+  "features.py bias audit: CLEAN — no .shift(-N), no center=True, no leakage",
+  "ETH v2 experiment (SHAP + funding/OI): holdout PF 1.354 but WF 3/6 FRAGILE — not deployed",
+  "AVAX smoke test: PF 0.955 — no signal, abandoned",
+  "SOL smoke test: PF 1.22 at 10 trials — signal found",
+  "SOL full 200-trial training: PF 1.79, best holdout of any asset (~2h 9m on RTX 4090)",
+  "SOL walk-forward (20 trials): 5/6 ROBUST, avg PF 2.141 — highest avg WF PF of any asset",
+  "Batch smoke tests round 1: SHIB (no), MELANIA (no), DOGE (no), ADA (smoke yes WF 3/6), LINK (smoke yes WF 3/6), DOT (smoke yes WF 4/6 ROBUST)",
+  "DOT full 200-trial training: PF 1.619 (pseudohuber), 6/7 experiments profitable, 6/6 ROBUST walk-forward",
+  "SOL + DOT deployment scripts created in CIL — predict, backfill, enrich + Supabase tables",
+  "Batch smoke tests round 2: XRP (PF 1.028 weak), ATOM (no), MATIC (PF 1.276 signal), UNI (no), NEAR (no)",
+  "MATIC full 200-trial training: PF 1.315 (multiq), 6/7 experiments profitable (~85 min on RTX 4090)",
+  "MATIC walk-forward lowreg (20 trials): 5/5 ROBUST, avg PF 1.253",
+  "MATIC walk-forward multiq (20 trials): 3/5 FRAGILE — higher avg PF (1.374) but fails 2 windows. Decision: deploy lowreg",
+  "walk_forward_asset.py --experiment flag added (supports q50_lowreg and multiq_avg)",
+  "MATIC deployment: scripts created, dashboard wired, Supabase migration 030, VPS Next.js deployed",
+  "VPS deploy: git pull succeeded, npm ci + build + PM2 restart (2026-04-15). PM2 sudo fix applied to vps-deploy.sh (not committed to git)",
+  "SOL + DOT + MATIC cron activated on VPS (2026-04-15). All 5 pipelines now LIVE",
+  "Supabase migration 030 applied — matic_predictions + matic_candles_1hr tables created",
+  "MATIC -> POL Kraken rebrand fix: MATICUSD -> POLUSD in 4 files. Manual run verified",
+  "High-conviction analysis (8 trades): 8/8 correct, 100% print rate within 24hr. BTC excluded from trading",
+  "Live trading validation: +40% on 4 manual trades using high-conviction signals (2026-04-15..20)",
+  "DOT weekly smoke test: 297 weekly bars, PF 0.69 — NO SIGNAL",
+  "DOT 3D (72hr) smoke test: 654 bars, INCONCLUSIVE (3-15 trades per seed)",
+  "DOT 2D (48hr) smoke test: 981 bars, INCONCLUSIVE (1-4 trades per seed)",
+  "DOT 1D (24hr) smoke test: 1,962 bars, PROMISING (PF 2.65 seed 42, 20 trades, +45% PnL)",
+  "DOT 8hr smoke test: 5,884 bars, PF 1.33 on both seeded runs — best consistency of any new timeframe",
+  "DOT 16hr smoke test: 2,942 bars, weak",
+  "DOT 1D 50-trial: trades collapsed to 3-4. PF looks high but meaningless. DEAD",
+  "DOT 8hr 50-trial: PF collapsed from 1.33/1.33 to 0.68/1.34/0.94. DEAD",
+  "Multi-timeframe conclusion: 4hr is the sweet spot. All longer timeframes failed",
+  "Full 16-trade analysis: 16/16 = 100% print rate, median TTP 5.5h, +422.3% compounding (50/50 scale-out)",
+  "Macro data infrastructure built: macro-features/ folder, FRED + yfinance + CoinGecko + Fear & Greed. Glassnode dropped ($999/mo)",
+  "Macro data: FRED API key regenerated. EDA inconclusive — macro features failed for 1D predictions",
+  "22-trade analysis (2026-05-01): 22/22 = 100% print rate, median TTP 6.0h. DCA -2% + ride overshoots = +3,618% on 19 non-BTC trades. 50/50 split chosen for deployment",
+  "Trading bot MVP built (HyperLiquid SDK initially, switched to BYDFi): signal poller, position tracker, heartbeat, candle checker, order manager, reconciliation, kill switches, Telegram. Compiles clean. Not yet live",
+  "Smoke test batch 1 (5 coins): OP (NO), AAVE (NO), ARB (NO), FIL (YES — PF 1.635, +83%), FET (NO). FIL promoted to walk-forward",
+  "FIL walk-forward (20 trials): 5/6 ROBUST, avg PF 1.363. FIL 200-trial WF: 5/6 ROBUST, avg PF 1.550 (IMPROVED). Threshold 0.842%. DEPLOY",
+  "Smoke test batch 2 (20 coins): TIA, INJ, RENDER, STX, SUI, SEI, PENDLE, CRV, SNX, KAVA, GRT, IMX, MANA, SAND, ENJ, CHZ, COMP, MKR, ZEC, XTZ. Winners: TIA (marginal), SNX, SAND, CHZ, MKR, ZEC, XTZ",
+  "20-trial WF screening: SNX 5/6, CHZ 5/6, MKR 4/5, ZEC 4/6, SAND 4/6, XTZ 4/6, TIA failed (data range)",
+  "SNX 200-trial: 6/6 ROBUST (upgraded from 5/6), avg PF 1.452, holdout PF 1.665. Best WF result in program. Threshold 1.347%. DEPLOY",
+  "CHZ 200-trial: 6/6 ROBUST (upgraded from 5/6), avg PF 1.291, holdout PF 3.970. Threshold 0.576%. DEPLOY",
+  "MKR 200-trial: 3/5 FRAGILE (DEGRADED from 4/5), avg PF 1.178, avg PnL -1.63%. Window 1 went from PF 1.227 to 0.661 with -54.83% PnL on 224 trades — classic 200t overfit. SHELVE",
+  "Documentation overhaul (2026-05-08): created documentation/ folder with 11 markdown docs + interactive HTML dashboard. Single source of truth — refreshed every model run",
+  "cil-documentation private GitHub repo created (2026-05-09): every doc update from now on is committed and pushed to https://github.com/besniksylajdataeng-blip/cil-documentation",
+  "ZEC 200-trial (2026-05-09): training PF 1.207 (517 trades, +134% PnL — DOUBLE the 10t smoke). WF 5/6 ROBUST (upgraded from 4/6), avg PF 1.384. Worst window W3 2024 H1 PF 0.787, -22.6% on 141 over-traded bars — meaningful but not MKR-cliff. DEPLOY. Threshold 1.133%, sector Privacy",
+  "NOW: Deploy FIL + SNX + CHZ + ZEC (4 ready models) to VPS. SAND 200-trial next. XTZ likely shelves at 200t. Adapt bot for BYDFi API. Full integration via CIL Cursor"
+];
+
+const DOCS = [
+  { file:"README.md",                  title:"README · Documentation library index", tags:["index"], desc:"Top-level index of every doc in this folder. Conventions, file map, status summary. Start here if you're new." },
+  { file:"LOCAL_TRAINING_STATUS.md",   title:"LOCAL_TRAINING_STATUS · master timeline", tags:["models", "current state"], desc:"Master timeline + current model roster + cron schedule + 61-step decision log. Source of truth for which models exist and where they are in the deploy pipeline." },
+  { file:"COIN_SCREENING_RESULTS.md",  title:"COIN_SCREENING_RESULTS · all 41 coins", tags:["coins"], desc:"Every coin ever tested with PF / DA / verdict / why-it-failed. Sorted by verdict so you can quickly see what to never re-test." },
+  { file:"DEPLOYMENT_CHECKLIST.md",    title:"DEPLOYMENT_CHECKLIST · deploy a new model", tags:["how-to", "deploy"], desc:"Step-by-step for deploying FIL/SNX/CHZ/ZEC this week (and every future model). Migration SQL templates, cron slots, dashboard wiring, bot whitelist." },
+  { file:"OPTIMAL_STRATEGY.md",        title:"OPTIMAL_STRATEGY · deployed 50/50 split", tags:["strategy"], desc:"Full deployed strategy spec. 50/50 split (Half A rides + Half B TPs at target). DCA -2%. BYDFi at 10× isolated. Entry/exit pseudocode." },
+  { file:"STRATEGY_EVOLUTION.md",      title:"STRATEGY_EVOLUTION · v1 → v5 decision log", tags:["strategy", "decisions"], desc:"How the strategy evolved from simple TP through scale-out to 50/50 split. Rationale at each stage. Failure modes and rollback rules." },
+  { file:"results_analysis.md",        title:"results_analysis · 22 trade raw data", tags:["trading", "data"], desc:"Raw MAE / MFE / TTP / overshoots for every high-conviction trade. Scenario backtests A/B/C. SQL queries preserved for re-running. Source of truth." },
+  { file:"BOT_STATUS.md",              title:"BOT_STATUS · trading bot framework", tags:["bot"], desc:"Bot MVP state, BYDFi adapter status, kill switches, asset whitelist, time-to-live estimate (2-3 weeks)." },
+  { file:"SERVER_RESOURCE_NEEDS.md",   title:"SERVER_RESOURCE_NEEDS · VPS + Supabase", tags:["infrastructure"], desc:"Capacity planning for 8 prediction pipelines + bot. KVM 2 has plenty of headroom. Supabase Pro recommended once bot trades live with real money." },
+  { file:"MACRO_MODEL_STATUS.md",      title:"MACRO_MODEL_STATUS · 1D R&D (paused)", tags:["macro", "research"], desc:"Separate workstream for 1D+ macro models. Data infrastructure complete (FRED + yfinance + CoinGecko). EDA inconclusive — paused until 6+ months of OKX funding/OI accumulates or CoinGlass budget approved." },
+  { file:"TRAINING_PLAN.md",           title:"TRAINING_PLAN · historical archive", tags:["archive"], desc:"Original BTC 1hr training plan from March 2026. Mostly complete. Generalized into per-asset workflow for everything since." }
+];
+
+/*============================================================
+  RENDERING
+=============================================================*/
+
+const $  = (s, root=document) => root.querySelector(s);
+const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
+
+// Counts in nav
+const counts = COINS.reduce((acc, c) => { acc[c.status] = (acc[c.status]||0) + 1; return acc; }, {});
+const tradeable = (counts.DEPLOYED||0) + (counts.READY||0);
+$("#navModelsCount").textContent = String(tradeable);
+$("#navCoinsCount").textContent  = String(COINS.length);
+
+// Filter pill counts
+$("#cntAll").textContent       = "(" + COINS.length + ")";
+["DEPLOYED","READY","CANDIDATE","SHELVED","FAILED","LEGACY"].forEach(s => {
+  const el = $("#cnt" + s);
+  if (el) el.textContent = "(" + (counts[s]||0) + ")";
+});
+
+/*------ NAV / panels ------*/
+function showSection(name) {
+  $$(".panel").forEach(p => p.classList.toggle("active", p.id === name));
+  $$("nav.sections a").forEach(a => a.classList.toggle("active", a.dataset.section === name));
+  $("#content").scrollTo({ top: 0, behavior: "instant" });
+  // close mobile sidebar
+  $("#sidebar").classList.remove("open");
+  // re-apply current search filter to the newly-shown panel
+  applySearch($("#searchInput").value);
+}
+$$("nav.sections a").forEach(a => a.addEventListener("click", () => showSection(a.dataset.section)));
+$$("[data-doc-jump]").forEach(el => el.addEventListener("click", () => showSection(el.dataset.docJump)));
+
+$("#menuToggle").addEventListener("click", () => $("#sidebar").classList.toggle("open"));
+
+/*------ MODELS table ------*/
+function modelWfScore(c) {
+  if (!c.wfRobust) return 0;
+  const [a,b] = c.wfRobust.split("/").map(n => parseFloat(n));
+  if (!a || !b) return 0;
+  return a / b;
+}
+function buildModelsTable() {
+  const tradeableCoins = COINS.filter(c => c.status === "DEPLOYED" || c.status === "READY" || c.status === "LEGACY");
+  const tbody = $("#modelsTable tbody");
+  tbody.innerHTML = "";
+  tradeableCoins.forEach(c => {
+    const tr = document.createElement("tr");
+    tr.classList.add("clickable");
+    tr.dataset.coin = c.symbol;
+    tr.innerHTML = `
+      <td><strong>${c.symbol}</strong></td>
+      <td><span class="badge-status ${c.status}">${c.status}</span></td>
+      <td>${c.sector}</td>
+      <td class="numeric">${c.threshold ?? "-"}</td>
+      <td class="numeric">${c.holdoutPF ?? "-"}</td>
+      <td class="numeric">${c.wfRobust || "-"}</td>
+      <td class="numeric">${c.wfAvgPF ?? "-"}</td>
+      <td>${c.liveSince || "—"}</td>
+    `;
+    tr.addEventListener("click", () => openCoinModal(c.symbol));
+    tbody.appendChild(tr);
+  });
+}
+buildModelsTable();
+attachSorting("#modelsTable", row => COINS.find(c => c.symbol === row.dataset.coin), {
+  symbol:    c => c.symbol,
+  status:    c => c.status,
+  sector:    c => c.sector,
+  threshold: c => c.threshold ?? -1,
+  holdoutPF: c => c.holdoutPF ?? -1,
+  wfScore:   c => modelWfScore(c),
+  wfAvgPF:   c => c.wfAvgPF ?? -1,
+  liveSince: c => c.liveSince || ""
+});
+
+/*------ COINS table ------*/
+function buildCoinsTable(filter = "all") {
+  const tbody = $("#coinsTable tbody");
+  tbody.innerHTML = "";
+  const visible = filter === "all" ? COINS : COINS.filter(c => c.status === filter);
+  visible.forEach(c => {
+    const tr = document.createElement("tr");
+    tr.classList.add("clickable");
+    tr.dataset.coin = c.symbol;
+    tr.innerHTML = `
+      <td><strong>${c.symbol}</strong></td>
+      <td><span class="badge-status ${c.status}">${c.status}</span></td>
+      <td>${c.sector}</td>
+      <td class="numeric">${c.bars ? c.bars.toLocaleString() : "—"}</td>
+      <td class="numeric">${c.threshold ?? "—"}</td>
+      <td class="numeric">${c.smokePF ?? "—"}</td>
+      <td class="numeric">${c.smokeDA ?? "—"}</td>
+      <td class="numeric ${c.smokePnL > 0 ? "" : (c.smokePnL < 0 ? "" : "")}">${c.smokePnL != null ? (c.smokePnL > 0 ? "+" : "") + c.smokePnL.toFixed(2) : "—"}</td>
+      <td>${c.wfText || "—"}</td>
+    `;
+    tr.addEventListener("click", () => openCoinModal(c.symbol));
+    tbody.appendChild(tr);
+  });
+  applySearch($("#searchInput").value);
+}
+buildCoinsTable();
+attachSorting("#coinsTable", row => COINS.find(c => c.symbol === row.dataset.coin), {
+  symbol:    c => c.symbol,
+  status:    c => c.status,
+  sector:    c => c.sector,
+  bars:      c => c.bars ?? -1,
+  threshold: c => c.threshold ?? -1,
+  smokePF:   c => c.smokePF ?? -1,
+  smokeDA:   c => c.smokeDA ?? -1,
+  smokePnL:  c => c.smokePnL ?? -1e9,
+  wfText:    c => c.wfText || ""
+});
+
+// Filter pills
+$$("#coinFilters .filter-pill").forEach(pill => {
+  pill.addEventListener("click", () => {
+    $$("#coinFilters .filter-pill").forEach(p => p.classList.toggle("active", p === pill));
+    buildCoinsTable(pill.dataset.filter);
+  });
+});
+
+/*------ TRADES table ------*/
+function buildTradesTable() {
+  const tbody = $("#tradesTable tbody");
+  tbody.innerHTML = "";
+  TRADES.forEach(t => {
+    const tr = document.createElement("tr");
+    tr.dataset.trade = t.num;
+    tr.innerHTML = `
+      <td class="numeric">${t.num}</td>
+      <td><strong>${t.asset}</strong></td>
+      <td>${t.date}</td>
+      <td><span class="badge-pill ${t.dir.toLowerCase()}">${t.dir}</span></td>
+      <td class="numeric">${t.predicted > 0 ? "+" : ""}${t.predicted.toFixed(2)}</td>
+      <td class="numeric" style="color:${t.mae < -3 ? "#f85149" : "#e6edf3"}">${t.mae.toFixed(2)}</td>
+      <td class="numeric" style="color:#3fb950">+${t.mfe.toFixed(2)}</td>
+      <td class="numeric">${t.ttp}</td>
+      <td class="numeric">${t.overshoot.toFixed(1)}×</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+buildTradesTable();
+attachSorting("#tradesTable", row => TRADES.find(t => t.num === parseInt(row.dataset.trade, 10)), {
+  num:       t => t.num,
+  asset:     t => t.asset,
+  date:      t => t.date,
+  dir:       t => t.dir,
+  predicted: t => t.predicted,
+  mae:       t => t.mae,
+  mfe:       t => t.mfe,
+  ttp:       t => t.ttp,
+  overshoot: t => t.overshoot
+});
+
+/*------ TTP histogram ------*/
+function buildTtpHisto() {
+  const buckets = [
+    { label:"Within 1 hour",   ttp: 1 },
+    { label:"Within 2 hours",  ttp: 2 },
+    { label:"Within 4 hours",  ttp: 4 },
+    { label:"Within 7 hours",  ttp: 7 },
+    { label:"Within 13 hours", ttp: 13 },
+    { label:"Within 17 hours", ttp: 17 },
+    { label:"Within 24 hours", ttp: 24 }
+  ];
+  const total = TRADES.length;
+  const html = buckets.map(b => {
+    const n = TRADES.filter(t => t.ttp <= b.ttp).length;
+    const pct = (100 * n / total).toFixed(0);
+    return `<div class="ttpbar">
+      <span class="ttplabel">${b.label}</span>
+      <div class="ttptrack"><div class="ttpfill" style="width:${pct}%"></div></div>
+      <span class="ttpcount">${n} (${pct}%)</span>
+    </div>`;
+  }).join("");
+  $("#ttpHisto").innerHTML = html;
+}
+buildTtpHisto();
+
+/*------ By-asset breakdown ------*/
+function buildByAsset() {
+  const tbody = $("#byAssetTable tbody");
+  tbody.innerHTML = "";
+  const groups = {};
+  TRADES.forEach(t => { (groups[t.asset] = groups[t.asset] || []).push(t); });
+  const order = ["POL","DOT","BTC","ETH","SOL"];
+  order.forEach(asset => {
+    const trades = groups[asset] || [];
+    if (trades.length === 0) {
+      tbody.innerHTML += `<tr><td><strong>${asset}</strong></td><td class="numeric">0</td><td colspan="4" style="color:#6e7681;">No high-conviction signals yet</td></tr>`;
+      return;
+    }
+    const avg = (arr, k) => arr.reduce((s,t) => s + Math.abs(t[k]), 0) / arr.length;
+    const avgRaw = (arr, k) => arr.reduce((s,t) => s + t[k], 0) / arr.length;
+    tbody.innerHTML += `
+      <tr>
+        <td><strong>${asset}</strong></td>
+        <td class="numeric">${trades.length}</td>
+        <td class="numeric">${avg(trades, "predicted").toFixed(2)}%</td>
+        <td class="numeric" style="color:#3fb950">+${avg(trades, "mfe").toFixed(2)}%</td>
+        <td class="numeric" style="color:#f85149">${avgRaw(trades, "mae").toFixed(2)}%</td>
+        <td class="numeric">${avgRaw(trades, "ttp").toFixed(1)}</td>
+      </tr>
+    `;
+  });
+}
+buildByAsset();
+
+/*------ STRATEGY table ------*/
+function buildStrategyTable() {
+  const tbody = $("#strategyTable tbody");
+  tbody.innerHTML = "";
+  // Sort by pct ascending (so worst-to-best naturally)
+  STRATEGIES.slice().sort((a,b) => a.pct - b.pct).forEach(s => {
+    const tr = document.createElement("tr");
+    tr.classList.add("strategy-row");
+    if (s.deployed) tr.style.background = "rgba(56,139,253,.10)";
+    tr.innerHTML = `
+      <td>${s.deployed ? "<strong>" + s.name + "</strong>" : s.name} ${s.deployed ? '<span class="badge-pill live">DEPLOYED</span>' : (s.theoretical ? '<span class="badge-pill warn">theoretical</span>' : "")}</td>
+      <td class="numeric">$${s.result.toLocaleString()}</td>
+      <td class="numeric">${s.pct >= 0 ? "+" : ""}${s.pct.toFixed(1)}%</td>
+      <td><small>${s.notes}</small></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+buildStrategyTable();
+attachSorting("#strategyTable", row => STRATEGIES.find(s => row.textContent.includes(s.name)), {
+  result: s => s.result,
+  pct:    s => s.pct
+});
+
+/*------ TIMELINE ------*/
+function buildTimeline() {
+  const list = $("#timelineList");
+  list.innerHTML = "";
+  TIMELINE.forEach((step, idx) => {
+    const div = document.createElement("div");
+    div.className = "timeline-step";
+    if (idx === TIMELINE.length - 1) div.classList.add("current");
+    div.innerHTML = `<span class="ts-num">#${idx + 1}</span><span class="ts-text">${step}</span>`;
+    list.appendChild(div);
+  });
+}
+buildTimeline();
+
+/*------ DOCS grid ------*/
+function buildDocsGrid() {
+  const grid = $("#docsGrid");
+  grid.innerHTML = "";
+  DOCS.forEach(d => {
+    const a = document.createElement("a");
+    a.className = "doc-card";
+    a.href = d.file;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.innerHTML = `
+      <div class="doc-title">${d.title}</div>
+      <div class="doc-desc">${d.desc}</div>
+      <div class="doc-meta">
+        ${d.tags.map(t => `<span class="badge-pill">${t}</span>`).join("")}
+        <span class="badge-pill">${d.file}</span>
+      </div>
+    `;
+    grid.appendChild(a);
+  });
+}
+buildDocsGrid();
+
+/*------ COIN MODAL ------*/
+function openCoinModal(symbol) {
+  const c = COINS.find(x => x.symbol === symbol);
+  if (!c) return;
+  $("#modalTitle").innerHTML = `${c.symbol} <span class="badge-status ${c.status}" style="margin-left:8px; vertical-align:middle;">${c.status}</span>`;
+  const fmt = (v, suffix="", places=null) => {
+    if (v === null || v === undefined || v === "") return "—";
+    if (typeof v === "number") return (places !== null ? v.toFixed(places) : v) + suffix;
+    return v + suffix;
+  };
+  const pnlClass = (n) => n > 0 ? "color:#3fb950;" : (n < 0 ? "color:#f85149;" : "");
+
+  $("#modalBody").innerHTML = `
+    <ul class="meta-list">
+      <li><span class="label">Sector</span><span class="val">${c.sector}</span></li>
+      <li><span class="label">Status</span><span class="val"><span class="badge-status ${c.status}">${c.status}</span></span></li>
+      <li><span class="label">4hr bars (training)</span><span class="val">${c.bars ? c.bars.toLocaleString() : "—"}</span></li>
+      <li><span class="label">Signal threshold</span><span class="val">${fmt(c.threshold, "%", 4)}</span></li>
+      ${c.model ? `<li><span class="label">Model file</span><span class="val"><code>${c.model}</code></span></li>` : ""}
+      ${c.liveSince ? `<li><span class="label">Live since</span><span class="val">${c.liveSince}</span></li>` : ""}
+    </ul>
+
+    <h3>Smoke test (10 trials, q50_lowreg)</h3>
+    <ul class="meta-list">
+      <li><span class="label">Smoke PF</span><span class="val">${fmt(c.smokePF, "", 3)}</span></li>
+      <li><span class="label">Smoke DA</span><span class="val">${fmt(c.smokeDA, "%", 2)}</span></li>
+      <li><span class="label">Smoke trades</span><span class="val">${c.smokeTrades ?? "—"}</span></li>
+      <li><span class="label">Smoke PnL</span><span class="val" style="${c.smokePnL != null ? pnlClass(c.smokePnL) : ""}">${fmt(c.smokePnL, "%", 2)}</span></li>
+    </ul>
+
+    <h3>Walk-forward</h3>
+    <ul class="meta-list">
+      <li><span class="label">WF result</span><span class="val">${c.wfText || "—"}</span></li>
+      <li><span class="label">Avg PF</span><span class="val">${fmt(c.wfAvgPF, "", 3)}</span></li>
+      <li><span class="label">Avg PnL</span><span class="val" style="${c.wfAvgPnL != null ? pnlClass(c.wfAvgPnL) : ""}">${fmt(c.wfAvgPnL, "%", 2)}</span></li>
+      <li><span class="label">Worst window PF</span><span class="val">${fmt(c.wfWorstPF, "", 3)}</span></li>
+      <li><span class="label">Worst window PnL</span><span class="val" style="${c.wfWorstPnL != null ? pnlClass(c.wfWorstPnL) : ""}">${fmt(c.wfWorstPnL, "%", 2)}</span></li>
+      <li><span class="label">200t holdout PF</span><span class="val">${fmt(c.holdoutPF, "", 3)}</span></li>
+    </ul>
+
+    <h3>Why ${c.status === "DEPLOYED" || c.status === "READY" ? "it qualified" : (c.status === "CANDIDATE" ? "it's a candidate" : (c.status === "SHELVED" ? "it was shelved" : (c.status === "LEGACY" ? "it was deprecated" : "it failed")))}</h3>
+    <p>${c.why || "—"}</p>
+  `;
+  $("#modal").classList.add("show");
+}
+function closeModal() { $("#modal").classList.remove("show"); }
+$("#modalClose").addEventListener("click", closeModal);
+$("#modal").addEventListener("click", (e) => { if (e.target === $("#modal")) closeModal(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+/*------ Sorting helper ------*/
+function attachSorting(tableSel, rowToData, keymap) {
+  const table = $(tableSel);
+  let lastKey = null, asc = true;
+  $$(`${tableSel} thead th`).forEach(th => {
+    if (!th.dataset.key) return;
+    th.addEventListener("click", () => {
+      const key = th.dataset.key;
+      asc = (lastKey === key) ? !asc : true;
+      lastKey = key;
+      const tbody = $(`${tableSel} tbody`);
+      const rows = Array.from(tbody.children);
+      const fn = keymap[key];
+      if (!fn) return;
+      rows.sort((a, b) => {
+        const da = fn(rowToData(a)), db = fn(rowToData(b));
+        if (typeof da === "number" && typeof db === "number") return asc ? da - db : db - da;
+        const sa = String(da ?? ""), sb = String(db ?? "");
+        return asc ? sa.localeCompare(sb) : sb.localeCompare(sa);
+      });
+      rows.forEach(r => tbody.appendChild(r));
+      $$(`${tableSel} thead th`).forEach(t => { t.classList.remove("sort-asc","sort-desc"); });
+      th.classList.add(asc ? "sort-asc" : "sort-desc");
+    });
+  });
+}
+
+/*------ SEARCH ------*/
+function applySearch(qRaw) {
+  const q = (qRaw || "").trim().toLowerCase();
+  if (q.length === 0) {
+    $$(".search-hidden").forEach(el => el.classList.remove("search-hidden"));
+    $("#searchHits").textContent = "";
+    return;
+  }
+  const matches = (text) => (text || "").toLowerCase().includes(q);
+  let hits = 0;
+
+  // Coins table
+  $$("#coinsTable tbody tr").forEach(tr => {
+    const c = COINS.find(x => x.symbol === tr.dataset.coin);
+    if (!c) return;
+    const blob = [c.symbol, c.sector, c.status, c.wfText, c.why, c.model].join(" | ");
+    if (matches(blob)) { tr.classList.remove("search-hidden"); hits++; }
+    else tr.classList.add("search-hidden");
+  });
+
+  // Models table
+  $$("#modelsTable tbody tr").forEach(tr => {
+    const c = COINS.find(x => x.symbol === tr.dataset.coin);
+    if (!c) return;
+    const blob = [c.symbol, c.sector, c.status, c.wfText, c.why, c.model, c.liveSince].join(" | ");
+    if (matches(blob)) { tr.classList.remove("search-hidden"); hits++; }
+    else tr.classList.add("search-hidden");
+  });
+
+  // Trades
+  $$("#tradesTable tbody tr").forEach(tr => {
+    const t = TRADES.find(tt => tt.num === parseInt(tr.dataset.trade, 10));
+    if (!t) return;
+    const blob = [t.asset, t.dir, t.date, String(t.predicted), String(t.mfe), String(t.mae)].join(" | ");
+    if (matches(blob)) { tr.classList.remove("search-hidden"); hits++; }
+    else tr.classList.add("search-hidden");
+  });
+
+  // Strategies
+  $$(".strategy-row").forEach(tr => {
+    if (matches(tr.textContent)) { tr.classList.remove("search-hidden"); hits++; }
+    else tr.classList.add("search-hidden");
+  });
+
+  // Timeline
+  $$(".timeline-step").forEach(step => {
+    if (matches(step.textContent)) { step.classList.remove("search-hidden"); hits++; }
+    else step.classList.add("search-hidden");
+  });
+
+  // Doc cards
+  $$(".doc-card").forEach(card => {
+    if (matches(card.textContent)) { card.classList.remove("search-hidden"); hits++; }
+    else card.classList.add("search-hidden");
+  });
+
+  $("#searchHits").textContent = hits + (hits === 1 ? " match" : " matches");
+}
+
+const searchInput = $("#searchInput");
+let searchTimer = null;
+searchInput.addEventListener("input", e => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => applySearch(e.target.value), 80);
+});
+
+document.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    searchInput.focus();
+    searchInput.select();
+  }
+  if (e.key === "Escape" && document.activeElement === searchInput) {
+    searchInput.value = "";
+    applySearch("");
+    searchInput.blur();
+  }
+});
+
+</script>
+</body>
+</html>

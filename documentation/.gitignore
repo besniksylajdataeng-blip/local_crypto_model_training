@@ -1,0 +1,10 @@
+# Track everything in this folder.
+# Per project policy, every .md and .html in documentation/ is the single
+# source of truth — no exclusions.
+
+# Allow common local-only nuisances to still be ignored if they ever appear.
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+~$*

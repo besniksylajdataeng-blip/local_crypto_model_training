@@ -1,0 +1,11 @@
+{
+  "asset": "SOL",
+  "kraken_spot_pair": "SOL/USD",
+  "horizon": "4h",
+  "bar_hours": 4,
+  "signal_threshold_pct": 1.0526315789473717,
+  "round_trip_fee_pct": 0.04,
+  "model_relative_path": "models/sol_q50_lowreg.json",
+  "model_variant": "q50_lowreg",
+  "description": "Single XGBoost JSON (quantile 0.5, low regularization). Target is next 4h bar return in percent."
+}

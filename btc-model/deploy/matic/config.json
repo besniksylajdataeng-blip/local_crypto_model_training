@@ -1,0 +1,11 @@
+{
+  "asset": "MATIC",
+  "kraken_pair": "MATICUSD",
+  "bar_hours": 4,
+  "threshold_pct": 0.9407678446737178,
+  "fee_round_trip_pct": 0.04,
+  "n_candles": 250,
+  "model_run_id": "matic_q50_lowreg",
+  "model_file": "models/matic_q50_lowreg.json",
+  "type": "single"
+}
